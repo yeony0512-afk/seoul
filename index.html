@@ -139,7 +139,7 @@ if(/KAKAOTALK/i.test(navigator.userAgent))location.href='kakaotalk://web/openExt
 <header><h1>서울 아카이브</h1><div id="mode" role="group" aria-label="보기 방식"></div><nav id="cats" aria-label="분류"></nav><button id="gear" data-a="club" aria-label="친구와 설정"><svg class="i" viewBox="0 0 24 24"><path d="M9 5a3.500 3.500 0 1 0 0 7 3.500 3.500 0 0 0 0-7zM2.500 20c0-4 3-6 6.500-6s6.500 2 6.500 6M16 5.500a3 3 0 0 1 0 6M17.500 14.500c2.500.500 4 2.500 4 5.500"/></svg></button><div id="lines" role="group" aria-label="노선"></div></header>
 <div id="dock"><section id="list" hidden></section>
 <div id="bar"><button id="fit" data-a="fit" hidden>서울 전체</button><div id="find"><svg class="i" viewBox="0 0 24 24"><path d="M10.500 4a6.500 6.500 0 1 0 0 13 6.500 6.500 0 0 0 0-13zM15.500 15.500L20 20"/></svg><input id="q" type="text" enterkeyhint="search" autocomplete="off" placeholder="장소, 동네, 역, 닉네임 검색" aria-label="검색"><button id="clear" class="x" data-a="clear" aria-label="지우기" hidden>×</button></div><button id="add" data-a="add"><b>+</b> 추천</button></div>
-<footer>v.1229.5 · 경계 통계청 · 도서관 서울도서관<span id="sample" hidden> · 둘러보기용 예시 화면</span></footer></div>
+<footer>v.1229.6 · 경계 통계청 · 도서관 서울도서관<span id="sample" hidden> · 둘러보기용 예시 화면</span></footer></div>
 <div id="toast" role="status" hidden></div>
 <aside id="sheet" aria-hidden="true"></aside>
 <main id="gate"><p>여는 중…</p></main>
@@ -442,7 +442,8 @@ function live(cfg,on,gone){firebase.initializeApp(cfg);const fs=firebase.firesto
   async renew(){const c=token(24);await doc('club','main').update({code:c});S.code=c;on()},
   async kick(id){await doc('people',id).delete();await this.renew()},
   async base(l){const m=packBase(l),b=fs.batch();for(const d of(await fs.collection('base').get()).docs)if(!m[d.id])b.delete(doc('base',d.id));for(const k in m)b.set(doc('base',k),{items:JSON.stringify(m[k])});await b.commit();await loadBase()},
-  async leave(){const l=S.recs.filter(r=>r.by==S.me);stop();for(let i=0;i<l.length;i+=400){const b=fs.batch();l.slice(i,i+400).forEach(r=>b.delete(doc('recs',r.id)));await b.commit()}await doc('people',S.me).delete()}}}
+  async wipe(l){for(let i=0;i<l.length;i+=400){const b=fs.batch();l.slice(i,i+400).forEach(r=>b.delete(doc('recs',r.id)));await b.commit()}},
+  async leave(){const l=S.recs.filter(r=>r.by==S.me);stop();await this.wipe(l);await doc('people',S.me).delete()}}}
 
 /* 예시 화면: 이 화면 안에서만 바뀌고 새로 열면 처음으로 돌아감 */
 function demo(on){const d=864e5,t=Date.now(),R=(id,by,ago,name,gu,cat,sub,st,won,won2,text,rate=0)=>({id,by,at:t-ago*d,name,gu:MAP.gu.findIndex(g=>g.n==gu),cat,sub,st,link:'',adr:'',text,wish:!rate,been:!!rate,rate,won,...(won2&&{won2})});
@@ -453,11 +454,11 @@ function demo(on){const d=864e5,t=Date.now(),R=(id,by,ago,name,gu,cat,sub,st,won
    R('r5','b',4,'밤골목 포차','성동구',0,2,['성수'],3,0,'늦게까지 해서 2차로 딱',3),R('r6','c',3,'소금빵 연구소','성동구',0,3,['성수'],1,0,'나오는 시간 맞춰 가야 한대'),
    R('r7','c',2,'흙과 물레 공방','서대문구',1,'cexp',['신촌'],3,0,'컵 만들기 체험. 한 달 뒤에 받아')]});on()},
   async put(r){S.recs=r.id?S.recs.map(x=>x.id==r.id?r:x):[...S.recs,{...r,id:token(8),by:'me',at:Date.now()}];on()},
-  async del(id){S.recs=S.recs.filter(r=>r.id!=id);on()},async nick(n){S.people.set('me',n);on()},async renew(){S.code='example-'+token(4);on()},
+  async wipe(l){S.recs=S.recs.filter(r=>!l.includes(r));on()},async del(id){S.recs=S.recs.filter(r=>r.id!=id);on()},async nick(n){S.people.set('me',n);on()},async renew(){S.code='example-'+token(4);on()},
   async kick(id){S.people.delete(id);await this.renew()},async logout(){},async base(l){S.base=cleanBase(l);on()},async leave(){}}}
 </script><script>'use strict';
 /* 같이 쓰는 화면: 한 사람이 한 곳에 남긴 것(위시·다녀옴·별점·한 줄)이 recs 하나이고, 같은 가게는 하나로 묶어 보여 줌 */
-let shownKey='',saving=false,said=0;
+let gone=null,shownKey='',saving=false,said=0;
 const nickOf=id=>S.people.get(id)||'나간 친구',pickOf=id=>nickOf(id)+'픽',mineIn=p=>p.recs.find(r=>r.by==S.me),keyOf=r=>norm(r.name)+r.gu;
 const pickText=p=>pickOf(p.recs[0].by)+(p.recs.length>1?` +${p.recs.length-1}`:'');
 function build(){const by=new Map;places=S.base.map(b=>({base:b,recs:[],tags:[]}));for(const p of places)by.set('n'+keyOf(p.base),p);
@@ -467,7 +468,7 @@ function build(){const by=new Map;places=S.base.map(b=>({base:b,recs:[],tags:[]}
    stars:stars.length,avg:stars.length?+(stars.reduce((a,b)=>a+b)/stars.length).toFixed(1):0,memo:p.recs.map(r=>pickOf(r.by)+' '+r.text).join(' ')+' '+(p.base?.info||'')});if(won.length){p.won=Math.min(...won);if(Math.max(...won)>p.won)p.won2=Math.max(...won)}}}
 function changed(){build();render();if(open()&&!draft){const p=shownKey&&places.find(p=>keyOf(p)==shownKey);if(p)detail(p);else if(shownKey)hide();else if($('#club'))act.club()}}
 
-function toast(h,b=''){const e=$('#toast');e.innerHTML=`<p>${h}</p>${b}`;e.hidden=false;clearTimeout(said);said=setTimeout(()=>{e.hidden=true},3500)}
+function toast(h,b=''){const e=$('#toast');e.innerHTML=`<p>${h}</p>${b}`;e.hidden=false;clearTimeout(said);said=setTimeout(()=>{e.hidden=true;gone=null},b?10000:3500)}
 const FAIL='저장하지 못했어요. 인터넷 연결을 확인해 주세요.',tryIt=async(f,ok)=>{try{await f();if(ok)toast(ok);return true}catch(e){console.warn(e);toast(FAIL);return false}};
 const day=t=>{const d=new Date(t);return`${d.getFullYear()==new Date().getFullYear()?'':d.getFullYear()+'.'}${d.getMonth()+1}.${d.getDate()}`};
 
@@ -507,10 +508,12 @@ function onPaste(t){if(!draft)return;keep();const o=parse(t||'');if(!o.link){$('
 /* 앱에서 공유한 글(여러 곳)을 한꺼번에 읽음 */
 function readMany(t){return t.split(/\n\s*\n(?=[^\n]+\n[가-힣]+구[ ·])/).map(b=>b.replace(/^\[서울 아카이브[^\n]*\n/,'').trim()).filter(Boolean).map(b=>{const o=parse('[서울 아카이브]\n'+b),k=b.split('\n')[1]?.split(' · ').slice(1).map(s=>s.replace(/ ★\d$/,''))||[],rate=+(b.split('\n')[1]?.match(/ ★([1-5])/)?.[1]||0);
   if(!o.name||o.gu<0)return null;let cat=0,sub=-1;for(const n of k){const c=CATS.findIndex(c=>c[0]==n);if(c>=0){cat=c;continue}const s=subsOf(cat).find(s=>s.name==n);if(s)sub=s.id}
-  return{...copyOf({...o,cat,sub,adr:o.adr||'',st:o.st||[]}),...(o.won!=null&&{won:o.won}),...(o.won2&&{won2:o.won2}),text:(b.match(/\n메모: ([\s\S]*?)(?:\nhttps?:\S+)?$/)?.[1]||'').slice(0,300),rate,been:!!rate,wish:!rate}}).filter(Boolean)}
+  return{...copyOf({...o,cat,sub,adr:o.adr||'',st:o.st||[]}),...(o.won!=null&&{won:o.won}),...(o.won2&&{won2:o.won2}),text:(b.match(/\n메모: ([\s\S]*?)(?:\nhttps?:\S+)?$/)?.[1]||'').trim().slice(0,300),rate,been:!!rate,wish:!rate}}).filter(Boolean)}
 let bring={t:'',memo:true};
-const fresh=()=>readMany(bring.t).filter(r=>!S.recs.some(x=>x.by==S.me&&(keyOf(x)==keyOf(r)||r.link&&x.link==r.link)));
-function bringUI(){const n=fresh().length;$('#fb').innerHTML=`<button class="big" data-a="bringgo"${n?'':' disabled'}>${n?n+'곳 올리기':bring.t?'새로 올릴 곳이 없어요':'글을 붙여넣어 주세요'}</button>`}
+/* 새로 올릴 곳과, 이미 올렸지만 메모가 비어 있어 채울 곳 */
+function toBring(){const add=[],fill=[];for(const r of readMany(bring.t)){const x=S.recs.find(x=>x.by==S.me&&(keyOf(x)==keyOf(r)||r.link&&x.link==r.link));if(!x)add.push(bring.memo?r:{...r,text:''});else if(bring.memo&&r.text&&!x.text)fill.push({...x,text:r.text})}return{add,fill}}
+function bringUI(){const{add,fill}=toBring(),m=add.filter(r=>r.text).length,n=add.length+fill.length;$('#fc').innerHTML=opt(bring.memo,'bmemo',1,'메모도 올리기')+opt(!bring.memo,'bmemo','','메모 빼고 올리기');
+ $('#fb').innerHTML=(n?`<p class="tip">${[add.length&&`새로 올릴 곳 ${add.length}곳 (메모 ${m}개)`,fill.length&&`이미 올린 곳에 메모 채우기 ${fill.length}개`].filter(Boolean).join(' · ')}</p>`:'')+`<button class="big" data-a="bringgo"${n?'':' disabled'}>${n?'올리기':bring.t?'새로 올릴 것이 없어요':'글을 붙여넣어 주세요'}</button>`}
 
 /* 친구와 설정 */
 const here_=()=>location.origin+location.pathname,send=async(t,ok)=>{if(navigator.share)try{return await navigator.share({text:t})}catch(e){if(e.name=='AbortError')return}try{await navigator.clipboard.writeText(t);toast(ok)}catch(e){toast('복사하지 못했어요')}};
@@ -543,6 +546,7 @@ const act={none(){},async login(v,b){const er=$('#gate .err');er.textContent='';
   ${S.owner?`<p class="sub">기본 장소</p><p class="tip">${S.base.length?S.base.length+'곳이 들어 있어요.':'산, 공원, 박물관, 도서관 파일을 올리면 모두에게 보여요.'}</p><button class="wide" data-a="basefile">${S.base.length?'파일 다시 올리기':'기본 장소 파일 올리기'}</button>${S.base.length?'<button class="txt" data-a="baseoff">기본 장소 모두 빼기</button>':''}`:''}
   <p class="sub">내 닉네임</p><div class="linkbox"><input id="fk" maxlength="12" aria-label="내 닉네임" value="${esc(S.people.get(S.me)||'')}"><button class="chip t" data-a="nick">바꾸기</button></div>
   <p class="sub">앱에서 가져오기</p><button class="wide" data-a="bring">담아 둔 곳 한꺼번에 올리기</button>
+  <p class="sub">초기화</p><button class="wide" data-a="wipe">올린 것 지우기</button>
   <p class="sub">내 구글 계정</p>${S.mail?`<p class="tip">${esc(S.mail)} · 친구들에게는 닉네임만 보여요.</p>`:''}<button class="txt" data-a="logout">로그아웃</button>
   ${S.owner?'':`<p class="acts"><button class="txt" data-a="leave">내가 올린 것을 모두 지우고 나가기</button></p>`}`)},
  who(id){hide();setMode(false);sel=-1;setFilter(-1);setQuery(pickOf(id));render();home()},
@@ -554,9 +558,15 @@ const act={none(){},async login(v,b){const er=$('#gate .err');er.textContent='';
  leave(v,b){twice(b,'한 번 더 누르면 모두 지우고 나가요',async()=>{if(await tryIt(()=>db.leave()))gate('out')})},
  basefile(){const i=document.createElement('input');i.type='file';i.accept='.json,application/json';i.onchange=async()=>{let l=[];try{l=cleanBase(JSON.parse(await i.files[0].text()).places)}catch(e){}if(!l.length)return toast('기본 장소 파일이 아니에요');if(await tryIt(()=>db.base(l),l.length+'곳을 올렸어요')&&$('#club'))act.club()};i.click()},
  baseoff(v,b){twice(b,'한 번 더 누르면 빠져요',()=>tryIt(()=>db.base([]),'기본 장소를 뺐어요'))},
- bring(){bring={t:'',memo:true};sheet(top_('앱에서 가져오기')+`<p class="tip">앱의 설정에서 ‘담은 곳 모두 공유’를 누르고 복사한 글을 붙여넣어 주세요. 위시와 별점도 함께 와요.</p><label for="fi">복사한 글</label><textarea id="fi"></textarea><div class="wrap" style="margin-top:12px">${opt(true,'bmemo','','메모도 올리기')}</div><p class="tip">메모를 올리면 친구들이 볼 수 있어요.</p><div id="fb"></div>`);bringUI()},
- bmemo(v,b){bring.memo=!bring.memo;b.classList.toggle('on',bring.memo);b.setAttribute('aria-pressed',bring.memo)},
- async bringgo(v,b){const l=fresh();b.disabled=true;if(await tryIt(async()=>{for(let i=0;i<l.length;i+=20)await Promise.all(l.slice(i,i+20).map(r=>db.put(bring.memo?r:{...r,text:''})))},l.length+'곳을 올렸어요')){hide();showAll=true;render()}else bringUI()}};
+ bring(){bring={t:'',memo:true};sheet(top_('앱에서 가져오기')+`<p class="tip">앱의 설정에서 ‘담은 곳 모두 공유’를 누르고 복사한 글을 붙여넣어 주세요. 위시와 별점도 함께 와요.</p><label for="fi">복사한 글</label><textarea id="fi"></textarea><div class="wrap" id="fc" style="margin-top:12px"></div><p class="tip">메모를 올리면 친구들이 볼 수 있어요.</p><div id="fb"></div>`);bringUI()},
+ bmemo(v){bring.memo=!!v;bringUI()},
+ async bringgo(v,b){const{add,fill}=toBring(),l=[...add,...fill];b.disabled=true;if(await tryIt(async()=>{for(let i=0;i<l.length;i+=20)await Promise.all(l.slice(i,i+20).map(r=>db.put(r)))},[add.length&&add.length+'곳을 올렸어요',fill.length&&`메모 ${fill.length}개를 채웠어요`].filter(Boolean).join(' · '))){hide();showAll=true;render()}else bringUI()},
+ /* 초기화: 내 것만, 또는 주인이 모두의 것을. 들어온 친구와 기본 장소는 그대로 */
+ wipe(){const me=S.recs.filter(r=>r.by==S.me),row=(t,l)=>`<li>${t} <b>${l.length}곳</b></li>`,cnt=(t,l)=>row(t,l)+`<li>그중 한 줄 추천 <b>${l.filter(r=>r.text).length}개</b></li><li>그중 별점 <b>${l.filter(r=>r.rate).length}개</b></li>`;
+  sheet(top_('초기화')+`<p class="sub">내가 올린 것</p><ul class="wl">${cnt('내가 고른 곳',me)}</ul><button class="big wipe" data-a="wipego" data-v="me"${me.length?'':' disabled'}>내가 올린 것 모두 지우기</button>
+  ${S.owner&&S.recs.length>me.length?`<p class="sub">친구들 것까지</p><ul class="wl">${cnt('모두가 고른 곳',S.recs)}</ul><button class="wide" data-a="wipego" data-v="all">친구들 것까지 모두 지우기</button><p class="tip">되돌릴 수 없어요. 친구들에게 먼저 알려 주세요.</p>`:''}<p class="tip">같이 쓰는 친구, 초대 링크, 기본 장소는 그대로 남아요.</p><p class="acts"><button class="txt" data-a="club">취소</button></p>`)},
+ wipego(v,b){twice(b,'한 번 더 누르면 모두 지워져요',async()=>{const l=S.recs.filter(r=>v=='all'||r.by==S.me);b.disabled=true;if(await tryIt(()=>db.wipe(l))){gone=v=='me'?l:null;hide();toast(l.length+'곳을 지웠어요',gone?'<button data-a="unwipe">되돌리기</button>':'')}else b.disabled=false})},
+ async unwipe(){const l=gone||[];gone=null;$('#toast').hidden=true;await tryIt(async()=>{for(let i=0;i<l.length;i+=20)await Promise.all(l.slice(i,i+20).map(({id,at,by,...r})=>db.put(r)))},l.length+'곳을 되돌렸어요')}};
 document.addEventListener('click',e=>{const b=e.target.closest('[data-a]');if(b)act[b.dataset.a](b.dataset.v,b)});
 $('#sheet').addEventListener('paste',e=>{if(e.target.id=='fl'){e.preventDefault();onPaste(e.clipboardData.getData('text'))}});
 $('#sheet').addEventListener('input',e=>{const i=e.target.id;if(i=='fn'){draft.name=e.target.value;if(auto){autoCls();$('#cls').innerHTML=clsForm()}}if(i=='fst'){stq=e.target.value;$('#stg').innerHTML=stHints()}if(i=='fi'){bring.t=e.target.value;bringUI()}});
