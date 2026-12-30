@@ -163,7 +163,7 @@ if(/KAKAOTALK/i.test(navigator.userAgent))location.href='kakaotalk://web/openExt
 <div id="dock"><section id="list" hidden></section>
 <button id="gv" data-a="view" data-v="" hidden></button>
 <div id="bar"><button id="fit" data-a="fit" hidden>서울 전체</button><div id="find"><svg class="i" viewBox="0 0 24 24"><path d="M10.500 4a6.500 6.500 0 1 0 0 13 6.500 6.500 0 0 0 0-13zM15.500 15.500L20 20"/></svg><input id="q" type="text" enterkeyhint="search" autocomplete="off" placeholder="장소, 동네, 역, 닉네임 검색" aria-label="검색"><button id="clear" class="x" data-a="clear" aria-label="지우기" hidden>×</button></div><button id="add" data-a="add"><b>+</b> 추천</button></div>
-<footer>v.1230.3 · 경계 통계청 · 도서관 서울도서관<span id="sample" hidden> · 둘러보기용 예시 화면</span></footer></div>
+<footer>v.1230.4 · 경계 통계청 · 도서관 서울도서관<span id="sample" hidden> · 둘러보기용 예시 화면</span></footer></div>
 <main id="course" hidden></main>
 <nav id="pages" aria-label="화면"><button class="on" data-a="page" data-v="0" aria-pressed="true"><svg class="i" viewBox="0 0 24 24"><path d="M9 4L3 6.500v13.500l6-2.500 6 2.500 6-2.500V4l-6 2.500zM9 4v13.500M15 6.500V20"/></svg>지도</button><button data-a="page" data-v="1" aria-pressed="false"><svg class="i" viewBox="0 0 24 24"><path d="M4 7h16v3a2 2 0 0 0 0 4v3H4v-3a2 2 0 0 0 0-4zM14 7v2M14 11v2M14 15v2"/></svg>뭐 먹지</button><button data-a="page" data-v="2" aria-pressed="false"><svg class="i" viewBox="0 0 24 24"><path d="M5 20V11M12 20V4M19 20v-6"/></svg>취향</button></nav>
 <div id="toast" role="status" hidden></div>
@@ -225,7 +225,7 @@ function metroLabels(force){const k=Math.round(V.k*50)/50;if(!force&&k==labelK)r
 /* 역마다 담은 곳 개수 (분류를 고르면 그 분류만) */
 function metroCounts(){const q=words(),n={};for(const p of places)if(visible(p,q))for(const t of new Set(p.st.map(twin)))n[t]=(n[t]||0)+1;
  for(const p of M.s){const c=n[p.n];p.num=c;p.g.classList.toggle('has',!!c);p.g.classList.toggle('on',p.n==stn);p.g.classList.toggle('off',line>=0&&!p.at.includes(line));p.g.querySelector('.mb')?.remove();
-  if(c){const b=el('g',{class:'mb'},p.g),w=16+7*String(c).length;el('rect',{x:-w/2,y:-11,width:w,height:22,rx:11,style:'fill:'+oneColor(places.filter(q=>visible(q,words())&&atSt(q,p.n)))},b);el('text',{y:.5},b).textContent=c}}
+  if(c){const b=el('g',{class:'mb'},p.g),w=16+7*String(c).length;el('rect',{x:-w/2,y:-11,width:w,height:22,rx:11},b);el('text',{y:.5},b).textContent=c}}
  document.querySelectorAll('#metro .ml').forEach((g,i)=>g.classList.toggle('off',line>=0&&i!=line));metroLabels(true)}
 /* 처음엔 전체(폰은 도심), 노선을 고르면 그 노선, 역을 고르면 그 역이 목록에 가리지 않게 */
 function metroView(){const a=area(),at=(x,y,k)=>({k,x:a.x+a.w/2-k*x,y:a.y+a.h/2-k*y});
@@ -325,11 +325,9 @@ MAP.river.forEach(([x,y],i)=>label('한강',x,y,'r',i==1?0:1.5));
 MAP.mt.forEach(([n,x,y,s])=>label(n,x,y+30*s,'m',0));
 const measure=()=>{for(const l of labels){l.w=l.e.getComputedTextLength()+10;l.h=parseFloat(getComputedStyle(l.e).fontSize)+6}};
 
-/* 구 이름 아래 개수: 사람마다 고른 색으로 나눠 보여 줌. 멀리서 보면 셋까지, 가까이 보면 여섯까지 */
+/* 구 이름 아래 개수: 평소에는 빨간 총합 하나, 고른 구만 사람마다 고른 색으로 나눠 보여 줌. 멀리서 보면 셋까지, 가까이 보면 여섯까지 */
 const GRAY='#5f6d76',colorOf=id=>COLORS[S.people.get(id)?.color]?.[1]||GRAY,dots=p=>[...new Set(p.recs.map(pickBy))].slice(0,4).map(u=>`<i class="dot" style="--d:${colorOf(u)}"></i>`).join('');
 function tally(l){const m=new Map;for(const p of l)for(const k of p.recs.length?new Set(p.recs.map(pickBy)):[''])m.set(k,(m.get(k)||0)+1);return[...m].sort((a,b)=>b[1]-a[1]).map(([k,n])=>[k?colorOf(k):GRAY,n])}
-/* 역에는 한 사람 것뿐이면 그 색, 여럿이면 짙은 회색 */
-const oneColor=l=>{const t=[...new Set(l.flatMap(p=>p.recs.map(pickBy)))];return t.length==1?colorOf(t[0]):GRAY};
 function badge(l,far){const key=far+JSON.stringify(l.parts);if(l.key==key)return;l.key=key;const max=far?3:6,p=l.parts.length>max?[...l.parts.slice(0,max-1),[GRAY,'+'+(l.parts.length-max+1)]]:l.parts,w=p.map(([,n])=>12+8*String(n).length);let x=-(l.bw=w.reduce((a,b)=>a+b+2,0))/2;
  l.badge.innerHTML=p.map(([c,n],i)=>{const h=`<rect x="${x+1}" y="12" width="${w[i]}" height="20" rx="10" style="fill:${c}"/><text x="${x+1+w[i]/2}" y="22.5">${n}</text>`;x+=w[i]+2;return h}).join('')}
 /* 이동·확대. base는 '서울 전체'가 화면에 맞는 배율 */
@@ -445,7 +443,7 @@ const detName=()=>{const n=subsOf(filter).filter(s=>dets.has(s.id)).map(s=>s.nam
 let fltX=[];
 function render(){const q=words(),l=matches(q);
  const n=MAP.gu.map(()=>0);for(const p of places)if(visible(p,q))n[p.gu]++;
- guLabels.forEach((b,i)=>{b.n=n[i];b.parts=n[i]?tally(places.filter(p=>p.gu==i&&visible(p,q))):[];b.key=''});
+ guLabels.forEach((b,i)=>{b.n=n[i];b.parts=!n[i]?[]:i==sel?tally(places.filter(p=>p.gu==i&&visible(p,q))):[['var(--go)',n[i]]];b.key=''});
  const rank=l=>2*(l==guLabels[sel])+(l.n>0);labels.sort((a,b)=>rank(b)-rank(a)); // 자리가 모자라면 고른 구, 개수가 있는 구 이름을 먼저 보여줌
  guEls.forEach((e,i)=>e.classList.toggle('on',i==sel));$('#sel').setAttribute('d',sel<0?'':MAP.gu[sel].d);
  const on=sel>=0||!!stn||showAll||!!q||filter>=0&&!metro,F=fltN(),L=$('#list');L.hidden=!on;document.body.classList.toggle('listed',on);$('#clear').hidden=!query;
@@ -558,6 +556,8 @@ function live(cfg,on,gone){firebase.initializeApp(cfg);const fs=firebase.firesto
   unpick:r=>Promise.all([...S.groups].filter(([,G])=>G.recs.some(x=>x.id==r.id&&x.pick==S.me)).map(([g])=>doc('groups',g,'recs',r.id).update({pick:FV.delete()}))),
   wipe:l=>each(l.flatMap(r=>[...S.groups].filter(([,G])=>G.recs.some(x=>x.id==r.id)).map(([g])=>doc('groups',g,'recs',r.id))),d=>d.delete()),
   async profile(p){await each(groupsOf(S.me),g=>doc('groups',g,'people',S.me).set(p));await setMine(groupsOf(S.me),p)},
+  /* 주인이 다른 사람의 색만 바꿈. 닉네임과 그룹은 그대로 둠 */
+  async paint(id,color){const u=doc('users',id),d=(await u.get()).data();if(d)await u.set({...d,color});await each(groupsOf(id),g=>doc('groups',g,'people',id).set({nick:S.groups.get(g).people.get(id).nick,color}))},
   async newGroup(name){const g=await makeGroup(name,profile(S.mine));await copyTo(g,mineRecs());await setMine([...groupsOf(S.me),g],profile(S.mine))},
   rename:(g,name)=>doc('groups',g).set({name}),
   async renew(g){const old=(await col('invites').get()).docs.filter(d=>d.data().g==g);await doc('invites',token(24)).set({g});await each(old,d=>d.ref.delete())},
@@ -588,6 +588,7 @@ function demo(on){const d=864e5,t=Date.now(),R=(id,by,ago,name,gu,cat,sub,st,won
   async unpick(r){for(const g of S.groups.values())g.recs=g.recs.map(x=>x.id==r.id?{...x,pick:''}:x);show()},
   async wipe(l){const i=new Set(l.map(r=>r.id));for(const g of S.groups.values())g.recs=g.recs.filter(r=>!i.has(r.id));show()},
   async profile(p){S.mine=p;all(g=>g.people.set('me',p))},async nkey(k){S.nkey=k;show()},async logout(){},async leave(){},async base(l){S.base=cleanBase(l);show()},
+  async paint(id,color){for(const k of groupsOf(id)){const g=S.groups.get(k);g.people.set(id,{...g.people.get(id),color})}show()},
   async newGroup(name){const g=G(name,[['me',S.mine.nick,S.mine.color]]);g.recs=S.recs.filter(r=>r.by=='me');S.groups.set('g'+token(6),g);show()},
   async rename(g,name){S.groups.get(g).name=name;show()},async renew(g){S.groups.get(g).code='example-'+token(4);show()},async dropGroup(g){S.groups.delete(g);show()},
   async move(id,to){const was=groupsOf(id),p=S.groups.get(was[0]).people.get(id),l=S.groups.get(was[0]).recs.filter(r=>r.by==id);for(const[k,g]of S.groups){g.people.delete(id);g.recs=g.recs.filter(r=>r.by!=id);if(to.includes(k)){g.people.set(id,p);g.recs=[...g.recs,...l]}}show()},
@@ -713,7 +714,7 @@ function bringUI(){const{add,fill}=toBring(),m=add.filter(r=>r.text).length,n=ad
  $('#fb').innerHTML=(n?`<p class="tip">${[add.length&&`새로 올릴 곳 ${add.length}곳 (메모 ${m}개)`,c('text')&&`이미 올린 곳에 메모 채우기 ${c('text')}개`,c('adr')&&`주소 채우기 ${c('adr')}개`].filter(Boolean).join(' · ')}</p>`:'')+`<button class="big" data-a="bringgo"${n?'':' disabled'}>${n?'올리기':bring.t?'새로 올릴 것이 없어요':'글을 붙여넣어 주세요'}</button>`}
 
 /* 친구와 설정 */
-const swatches=(on,a)=>{const used=new Set([...S.people].filter(([i])=>i!=S.me).map(([,p])=>p.color));return`<div class="sw" role="group" aria-label="색 고르기">${COLORS.map(([n,c],i)=>`<button type="button" data-a="${a}" data-v="${i}" style="--d:${c}" class="${on===i?'on':''}${used.has(i)?' used':''}" aria-label="${n}" aria-pressed="${on===i}">${on===i?svg(CHECK):''}</button>`).join('')}</div>`};
+const swatches=(on,a,self=S.me)=>{const used=new Set([...S.people].filter(([i])=>i!=self).map(([,p])=>p.color));return`<div class="sw" role="group" aria-label="색 고르기">${COLORS.map(([n,c],i)=>`<button type="button" data-a="${a}" data-v="${i}" style="--d:${c}" class="${on===i?'on':''}${used.has(i)?' used':''}" aria-label="${n}" aria-pressed="${on===i}">${on===i?svg(CHECK):''}</button>`).join('')}</div>`};
 let gcolor=0,moving=null;const moveUI=()=>{$('#mg').innerHTML=[...S.groups].map(([k,G])=>opt(moving.to.has(k),'mtog',k,esc(G.name))).join('');const now=groupsOf(moving.id);$('[data-a=mgo]').disabled=!moving.to.size||moving.to.size==now.length&&now.every(g=>moving.to.has(g))};
 const here_=()=>location.origin+location.pathname,send=async(t,ok)=>{if(navigator.share)try{return await navigator.share({text:t})}catch(e){if(e.name=='AbortError')return}try{await navigator.clipboard.writeText(t);toast(ok)}catch(e){toast('복사하지 못했어요')}};
 /* 친구 여럿의 말은 공유 글에 넣지 않음 */
@@ -755,7 +756,7 @@ const act={none(){},async login(v,b){const er=$('#gate .err');er.textContent='';
   ${S.owner?`<p class="sub">새 그룹</p>${S.groups.size<8?'<div class="linkbox"><input id="fgn" maxlength="14" aria-label="새 그룹 이름" placeholder="예: 회사 친구"><button class="chip t" data-a="gnew">만들기</button></div>':''}<p class="tip">다른 그룹 사람과 그 사람이 고른 곳은 서로 볼 수 없어요. 내가 올린 곳은 내가 든 그룹 모두에게 보이고, 그룹 이름은 그 그룹 사람에게만 보여요.</p>`:''}
   ${S.owner&&S.people.size>1?`<p class="sub">대신 등록한 가게</p><button class="wide" data-a="picks">누구 픽인지 정하기</button><p class="tip">친구가 추천한 가게를 내가 올렸다면 그 친구 픽으로 바꿀 수 있어요.</p>`:''}
   <p class="sub">내 닉네임</p><div class="linkbox"><input id="fk" maxlength="12" aria-label="내 닉네임" value="${esc(nickOf(S.me))}"><button class="chip t" data-a="nick">바꾸기</button></div>
-  <p class="sub">내 색</p>${swatches(S.mine.color,'color')}<p class="tip">약도의 개수와 내 닉네임 앞에 이 색이 보여요. 점이 있는 색은 다른 친구가 쓰고 있어요.</p>
+  <p class="sub">내 색</p>${swatches(S.mine.color,'color')}<p class="tip">구를 눌렀을 때 뜨는 개수와 내 닉네임 앞에 이 색이 보여요. 점이 있는 색은 다른 친구가 쓰고 있어요.</p>
   ${S.owner?`<p class="sub">기본 장소</p><p class="tip">${S.base.length?S.base.length+'곳이 들어 있어요.':'산, 공원, 박물관, 도서관 파일을 올리면 모두에게 보여요.'}</p><button class="wide" data-a="basefile">${S.base.length?'파일 다시 올리기':'기본 장소 파일 올리기'}</button>${S.base.length?'<button class="txt" data-a="baseoff">기본 장소 모두 빼기</button>':''}`:''}
   ${S.owner?`<p class="sub">상세지도 (네이버 지도)</p>${S.nkey?`<p class="tip">Key ID를 넣었어요 (끝 ${esc(S.nkey.slice(-3))}). 친구들도 상세지도를 볼 수 있어요.</p><button class="txt" data-a="nkdel">Key ID 지우기</button>`:`<div class="linkbox"><input id="nk" maxlength="60" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="Key ID" aria-label="네이버 Key ID"><button class="chip t" data-a="nksave">저장</button></div><p class="tip">네이버 클라우드의 [인증 정보]에서 Client ID만 복사하세요. Secret은 넣지 마세요. Web 서비스 URL에는 ${esc(location.origin)} 을 넣어 주세요.</p>`}<p class="err errk" role="alert"></p>`:''}
   ${gaps().length?`<p class="sub">빈칸 채우기</p><button class="wide" data-a="fix">예산·분류 빠진 곳 보기 (${gaps().length}곳)</button>`:''}
@@ -777,7 +778,9 @@ const act={none(){},async login(v,b){const er=$('#gate .err');er.textContent='';
  /* 친구 한 명 관리: 그룹 옮기기와 내보내기 */
  member(id){const at=new Set(groupsOf(id));if(!at.size)return act.club();moving={id,to:at};shownKey='';
   sheet(top_(esc(nickOf(id)))+(S.groups.size>1?`<p class="sub">들어 있는 그룹</p><div class="wrap" id="mg"></div><p class="tip">그룹에서 빼면 그 그룹 사람들은 이 친구와 이 친구가 고른 곳을 볼 수 없고, 그 그룹의 초대 링크도 바뀌어요.</p><button class="big" data-a="mgo">그룹 바꾸기</button>`:'<p class="tip">그룹을 하나 더 만들면 이 친구를 옮길 수 있어요.</p>')
+  +`<p class="sub">색</p><div id="mc">${swatches(S.people.get(id)?.color,'mcolor',id)}</div><p class="tip">점이 있는 색은 다른 친구가 쓰고 있어요. ${esc(nickOf(id))}도 나중에 직접 바꿀 수 있어요.</p>`
   +`<p class="sub">내보내기</p><button class="wide" data-a="kick" data-v="${esc(id)}">${esc(nickOf(id))} 내보내기</button><p class="tip">더 볼 수 없게 되고 초대 링크도 바뀌어요. 올린 곳은 ‘나간 친구픽’으로 남아요.</p><p class="acts"><button class="txt" data-a="club">돌아가기</button></p>`);if($('#mg'))moveUI()},
+ async mcolor(v){const id=moving.id;if(await tryIt(()=>db.paint(id,+v),`${esc(nickOf(id))} 색을 바꿨어요: ${COLORS[v][0]}`)&&$('#mc'))$('#mc').innerHTML=swatches(+v,'mcolor',id)},
  mtog(k){moving.to.has(k)?moving.to.delete(k):moving.to.add(k);moveUI()},
  async mgo(v,b){b.disabled=true;if(await tryIt(()=>db.move(moving.id,[...moving.to]),'그룹을 바꿨어요'))act.club();else b.disabled=false},
  who(id){setPage(0);hide();setMode(false);sel=-1;setFilter(-1);setQuery(pickOf(id));render();home()},
@@ -837,7 +840,10 @@ const isEat=p=>!p.cat&&(inSub(p,0)||p.sub===-1||eat.late&&p.sub===2),EAT={
  max:p=>eat.max==9||costOf(p)!=null&&costOf(p)<=eat.max,
  food:p=>![...eat.skip].some(s=>has(p,s))&&(!eat.want.size||[...eat.want].some(s=>has(p,s)))};
 /* 둘의 취향에서 넘어왔을 때는 둘 다 위시이거나, 한 사람이 좋아했고 다른 사람은 아직 안 간 곳만 */
-const recOf=(p,u)=>p.recs.find(r=>r.by==u),duoFit=(p,[a,b])=>{const x=recOf(p,a),y=recOf(p,b);return!!(x?.wish&&y?.wish||x?.rate>=4&&!y?.been||y?.rate>=4&&!x?.been)};
+const recOf=(p,u)=>p.recs.find(r=>r.by==u);
+/* 대신 등록된 '누구 픽'도 그 사람 취향으로 셈: 다녀와서 추천한 곳으로 보고, 직접 준 별점이 없으면 4점쯤으로 쳐서 계산만 함(화면에는 '추천') */
+const PICK_AS=4,picked=(p,u)=>p.recs.some(r=>r.pick==u),likeOf=(p,u)=>recOf(p,u)?.rate||(picked(p,u)?PICK_AS:0),went=(p,u)=>!!recOf(p,u)?.been||picked(p,u);
+const duoFit=(p,[a,b])=>!!(recOf(p,a)?.wish&&recOf(p,b)?.wish||likeOf(p,a)>=4&&!went(p,b)||likeOf(p,b)>=4&&!went(p,a));
 const eatPool=(skip='')=>places.filter(p=>p.recs.length&&(eat.duo?!p.cat&&duoFit(p,eat.duo):isEat(p))&&Object.keys(EAT).every(k=>k==skip||EAT[k](p)));
 /* 별점이 높고, 내 위시이고, 여럿이 고른 곳이 조금 더 자주 나옴. 내가 낮게 준 곳은 드물게 */
 const luck=p=>{const m=mineIn(p);return(1+(p.avg>=4?p.avg-2.5:0)+(p.wish?1.5:0)+.4*(p.recs.length-1))*(m?.rate&&m.rate<3?.1:1)};
@@ -857,22 +863,22 @@ function eatPage(){const got=(eat.got||[]).map(k=>places.find(p=>keyOf(p)==k)).f
  <button class="pull" data-a="ego"${n?'':' disabled'}>${n?`${n}곳 중에 식권 ${Math.min(3,n)}장 뽑기`:'맞는 곳이 없어요'}</button></div>
  <div class="ehelp">${wide.length?`<p class="tip">조건을 하나 풀어 볼까요?</p><div class="wrap">${wide.map(([k,t,c])=>opt(false,'ewide',k,`${t} <em>${c}곳</em>`)).join('')}</div>`:`<p class="tip">${n||eat.duo?'음식을 한 번 누르면 먹고 싶은 것, 두 번 누르면 빼기예요.':'아직 올린 음식점이 없어요. 지도에서 먼저 추천해 주세요.'}${lost?` 예산을 안 적은 ${lost}곳은 빠졌어요.`:''}</p>`}</div>`}
 
-/* ----- 취향 ----- 고른 곳은 '누구 픽'으로, 별점·다녀온 곳은 그것을 직접 남긴 사람으로 셈 */
+/* ----- 취향 ----- 고른 곳·좋아하는 음식·궁합은 대신 등록된 픽까지, 평균 별점과 5점 준 곳은 직접 준 별점만 셈 */
 let who2=[],all5=false;
 const TASTE_MIN=5,DUO_MIN=3,leafs=p=>p.cat?[]:detsOf(p).length?detsOf(p):typeof p.sub=='number'&&p.sub>0?[p.sub]:[],leafName=s=>subsOf(0).find(x=>x.id===s),top1=l=>{const m=new Map;for(const x of l)m.set(x,(m.get(x)||0)+1);return[...m].sort((a,b)=>b[1]-a[1])};
 const row2=(p,r)=>`<button class="ln2" data-a="place" data-v="${p.id}"><span>${esc(p.name)}</span><small>${esc(leafs(p).slice(0,1).map(s=>leafName(s)?.name).join('')||kind(p).split(' · ').at(-1))} · ${p.st.length?esc(p.st[0])+'역':MAP.gu[p.gu].n}</small><b>${r}</b></button>`,st5=n=>`<b class="rate">${svg(STAR)}${n}</b>`,card2=(t,h)=>h&&`<section class="cd"><p>${t}</p>${h}</section>`;
 function tastePage(){who2=who2.filter(u=>S.people.has(u));if(!who2.length)who2=[S.people.has(S.me)?S.me:[...S.people.keys()][0]];
  const chipsH=[...S.people].sort((a,b)=>(b[0]==S.me)-(a[0]==S.me)||a[1].nick.localeCompare(b[1].nick,'ko')).map(([u,p])=>{const on=who2.includes(u);return`<button class="chip t" data-a="tperson" data-v="${esc(u)}" aria-pressed="${on}" style="${on?`--p:${colorOf(u)};color:#fff`:'--p:#fff'}">${on?'':dot(u)}${esc(p.nick)}</button>`}).join('');
  return`<div class="top"><h2>취향 통계</h2></div>${S.groups.size>1?`<div class="tabs">${opt(!S.view,'view','','모든 그룹')}${[...S.groups].map(([k,G])=>opt(S.view==k,'view',k,esc(G.name))).join('')}</div>`:''}<div class="wrap people">${chipsH}</div><p class="tip">${S.people.size>1?'두 명을 고르면 둘의 취향을 견줘 봐요.':'친구가 들어오면 서로 취향을 견줘 볼 수 있어요.'}</p>${who2.length>1?duo(...who2):solo(who2[0])}`}
-function solo(u){const nick=nickOf(u),pick=places.filter(p=>p.recs.some(r=>pickBy(r)==u)),mine=places.filter(p=>recOf(p,u)),been=mine.filter(p=>recOf(p,u).been&&!p.cat),rated=mine.filter(p=>recOf(p,u).rate),avg=rated.length?rated.reduce((a,p)=>a+recOf(p,u).rate,0)/rated.length:0;
- const love=new Map;for(const p of been)for(const s of leafs(p))love.set(s,(love.get(s)||0)+(recOf(p,u).rate||3));const best=[...love].sort((a,b)=>b[1]-a[1])[0],cnt=top1(pick.flatMap(leafs)).slice(0,6),gu=top1(pick.map(p=>p.gu))[0],won=top1(pick.map(costOf).filter(x=>x!=null))[0],five=rated.filter(p=>recOf(p,u).rate==5),ready=been.length>=TASTE_MIN&&best;
+function solo(u){const nick=nickOf(u),pick=places.filter(p=>p.recs.some(r=>pickBy(r)==u)),mine=places.filter(p=>recOf(p,u)),been=places.filter(p=>!p.cat&&went(p,u)),rated=mine.filter(p=>recOf(p,u).rate),avg=rated.length?rated.reduce((a,p)=>a+recOf(p,u).rate,0)/rated.length:0;
+ const love=new Map;for(const p of been)for(const s of leafs(p))love.set(s,(love.get(s)||0)+(likeOf(p,u)||3));const best=[...love].sort((a,b)=>b[1]-a[1])[0],cnt=top1(pick.flatMap(leafs)).slice(0,6),gu=top1(pick.map(p=>p.gu))[0],won=top1(pick.map(costOf).filter(x=>x!=null))[0],five=rated.filter(p=>recOf(p,u).rate==5),ready=been.length>=TASTE_MIN&&best;
  const mood=rated.length<TASTE_MIN?'':avg>=4.3?'별점이 후한 편이에요':avg<=3?'별점이 깐깐한 편이에요':'';
- return`<section class="cd hero2" style="background:#fbdccf"><strong>${ready?`${esc(josa(nick,'은','는'))}<br>${josa(leafName(best[0]).name,'을','를')} 제일 좋아해요`:`${esc(nick)}의 취향을<br>알아가는 중이에요`}</strong><small>${ready?`다녀온 식사 ${been.length}곳 중 ${been.filter(p=>leafs(p).includes(best[0])).length}곳이 ${leafName(best[0]).name}`:`다녀온 식사가 ${TASTE_MIN}곳이 되면 알려 드려요 (지금 ${been.length}곳)`}${mood?' · '+mood:''}</small></section>
+ return`<section class="cd hero2" style="background:#fbdccf"><strong>${ready?`${esc(josa(nick,'은','는'))}<br>${josa(leafName(best[0]).name,'을','를')} 제일 좋아해요`:`${esc(nick)}의 취향을<br>알아가는 중이에요`}</strong><small>${ready?`다녀오거나 추천한 식사 ${been.length}곳 중 ${been.filter(p=>leafs(p).includes(best[0])).length}곳이 ${leafName(best[0]).name}`:`다녀오거나 추천한 식사가 ${TASTE_MIN}곳이 되면 알려 드려요 (지금 ${been.length}곳)`}${mood?' · '+mood:''}</small></section>
  <section class="cd nb"><div><strong>${pick.length}</strong><small>고른 곳</small></div><div><strong>${avg?+avg.toFixed(1):'–'}</strong><small>평균 별점</small></div><div><strong>${gu?MAP.gu[gu[0]].n:'–'}</strong><small>많이 고른 동네</small></div></section>
  ${card2('많이 고른 음식',cnt.map(([s,n])=>{const x=leafName(s);return`<div class="br">${svg(x.d)}<span>${x.name}</span><div><i style="width:${n/cnt[0][1]*100}%;background:${colorOf(u)}"></i></div><b>${n}곳</b></div>`}).join('')+(won?`<small class="nt">예산은 ${COST[won[0]]}가 가장 많아요</small>`:''))}
  ${card2(`5점 준 곳${five.length>5?` ${five.length}곳`:''}`,five.slice(0,all5?99:5).map(p=>row2(p,st5(5))).join('')+(five.length>5&&!all5?'<button class="txt" data-a="tall">모두 보기</button>':''))}${pick.length||mine.length?'':'<p class="none">아직 고른 곳이 없어요</p>'}`}
-function duo(a,b){const A=nickOf(a),B=nickOf(b),two=places.filter(p=>recOf(p,a)&&recOf(p,b)),R=p=>[recOf(p,a).rate,recOf(p,b).rate],both=two.filter(p=>R(p).every(Boolean)),near=both.filter(p=>Math.abs(R(p)[0]-R(p)[1])<2),like=both.filter(p=>Math.min(...R(p))>=4),far=both.filter(p=>Math.abs(R(p)[0]-R(p)[1])>1),wish=two.filter(p=>recOf(p,a).wish&&recOf(p,b).wish),fit=top1(near.filter(p=>Math.min(...R(p))>=3).flatMap(leafs))[0],pair=p=>`${dot(a)}${R(p)[0]} ${dot(b)}${R(p)[1]}`,go=places.filter(p=>!p.cat&&duoFit(p,[a,b])).length,ready=both.length>=DUO_MIN;
- return`<section class="cd hero2" style="background:#c9ebdf"><strong>${esc(josa(A,'과','와'))} ${esc(josa(B,'은','는'))}<br>${!ready?'취향을 견줘 보는 중이에요':near.length*2<both.length?'입맛이 꽤 달라요':fit?leafName(fit[0]).name+'에서 잘 맞아요':'입맛이 비슷해요'}</strong><small>${ready?`둘 다 별점 준 ${both.length}곳 중 ${near.length}곳이 1점 차이 안쪽`:`둘 다 별점 준 곳이 ${DUO_MIN}곳이 되면 알려 드려요 (지금 ${both.length}곳)`}</small></section>
+function duo(a,b){const A=nickOf(a),B=nickOf(b),two=places.filter(p=>[a,b].every(u=>recOf(p,u)||picked(p,u))),R=p=>[likeOf(p,a),likeOf(p,b)],both=two.filter(p=>R(p).every(Boolean)),near=both.filter(p=>Math.abs(R(p)[0]-R(p)[1])<2),like=both.filter(p=>Math.min(...R(p))>=4),far=both.filter(p=>Math.abs(R(p)[0]-R(p)[1])>1),wish=two.filter(p=>recOf(p,a)?.wish&&recOf(p,b)?.wish),fit=top1(near.filter(p=>Math.min(...R(p))>=3).flatMap(leafs))[0],pair=p=>[a,b].map(u=>dot(u)+(recOf(p,u)?.rate||'추천')).join(' '),go=places.filter(p=>!p.cat&&duoFit(p,[a,b])).length,ready=both.length>=DUO_MIN;
+ return`<section class="cd hero2" style="background:#c9ebdf"><strong>${esc(josa(A,'과','와'))} ${esc(josa(B,'은','는'))}<br>${!ready?'취향을 견줘 보는 중이에요':near.length*2<both.length?'입맛이 꽤 달라요':fit?leafName(fit[0]).name+'에서 잘 맞아요':'입맛이 비슷해요'}</strong><small>${ready?`둘 다 별점을 주거나 추천한 ${both.length}곳 중 ${near.length}곳이 1점 차이 안쪽`:`둘 다 별점을 주거나 추천한 곳이 ${DUO_MIN}곳이 되면 알려 드려요 (지금 ${both.length}곳)`}</small></section>
  ${go?`<button class="big" data-a="tduo">둘이 갈 곳 뽑기 (${go}곳)</button>`:''}${card2('둘 다 좋아한 곳',like.slice(0,8).map(p=>row2(p,pair(p))).join(''))}${card2('의견이 갈린 곳',far.sort((x,y)=>Math.abs(R(y)[0]-R(y)[1])-Math.abs(R(x)[0]-R(x)[1])).slice(0,8).map(p=>row2(p,pair(p))).join(''))}${card2('둘 다 위시인 곳',wish.slice(0,8).map(p=>row2(p,costText(p).replace(/ .*/,''))).join(''))}${two.length?'':'<p class="none">아직 둘이 같이 고른 곳이 없어요</p>'}`}
 const redraw=()=>{keepEat();eat.got=null;eat.seen.clear();drawPage()},flip=(s,v)=>{s.has(v)?s.delete(v):s.add(v)};
 Object.assign(act,{page(v){if(page!=v)setPage(+v);else{$('#course').scrollTop=0;if(page==1&&eat.got)act.eback()}},
