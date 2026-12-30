@@ -116,6 +116,8 @@ h3{font-weight:400;font-size:15px;color:var(--soft);margin:14px 0 0}.tabs+h3{mar
 .wl{list-style:none;margin:6px 0 0;padding:0}.wl li{display:flex;justify-content:space-between;gap:12px;padding:9px 2px;border-bottom:1px solid var(--line)}.wl b{font-weight:400;white-space:nowrap;color:var(--go)}.big.wipe{background:#b9492f;color:#fff}
 .qg{padding:12px 0;border-bottom:1px solid var(--line)}.qg:last-child{border:0}.qg .wrap{align-items:center}.qg .subs{padding-left:14px}.qg label{margin:12px 0 0 14px}.qg .chip:not(.on){opacity:.6}
 .cost .in:not(.on){background:#d5dedb;border-color:#b9c6c2}
+.fb{flex:none;height:42px;padding:0 13px 0 10px;margin-left:auto}.fb svg{width:19px;height:19px}.fb+.x{margin-left:0}.flt{background:var(--paper);border:1px solid var(--line);border-radius:16px;padding:9px 0 9px 14px;margin:6px 0 12px}.fr{display:flex;align-items:center;gap:8px;margin-bottom:6px}.fr p{flex:none;width:32px;color:var(--soft);font-size:14px;margin:0}.fr .tabs{flex:1;min-width:0;margin:0;padding:0 14px 0 0}.flt .tabs .chip{height:38px;border-radius:19px;padding:0 12px}.flt .chip:not(.on){background:#fff}.fe{display:flex;align-items:center;justify-content:flex-end;gap:16px;padding-right:14px}.fe .txt{margin:0}body:not(.short) #list:has(.flt){max-height:min(62vh,calc(100vh - 230px))}
+.by .ln{margin-left:4px}
 /* 앱에 없는 웹 전용 화면 */
 #gate{position:fixed;inset:0;z-index:50;background:var(--mist);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;padding:24px;text-align:center;overflow-y:auto}
 #gate img{width:112px;height:112px;border-radius:28px}#gate h2{font-size:30px}#gate p{color:var(--soft);max-width:24em}#gate form{width:min(100%,340px)}#gate input{text-align:center;height:54px;font-size:19px;border-radius:27px}#gate .big{margin-top:12px}#gate .err{color:var(--go);min-height:21px}
@@ -150,7 +152,7 @@ if(/KAKAOTALK/i.test(navigator.userAgent))location.href='kakaotalk://web/openExt
 <div id="dock"><section id="list" hidden></section>
 <button id="gv" data-a="view" data-v="" hidden></button>
 <div id="bar"><button id="fit" data-a="fit" hidden>서울 전체</button><div id="find"><svg class="i" viewBox="0 0 24 24"><path d="M10.500 4a6.500 6.500 0 1 0 0 13 6.500 6.500 0 0 0 0-13zM15.500 15.500L20 20"/></svg><input id="q" type="text" enterkeyhint="search" autocomplete="off" placeholder="장소, 동네, 역, 닉네임 검색" aria-label="검색"><button id="clear" class="x" data-a="clear" aria-label="지우기" hidden>×</button></div><button id="add" data-a="add"><b>+</b> 추천</button></div>
-<footer>v.1229.8 · 경계 통계청 · 도서관 서울도서관<span id="sample" hidden> · 둘러보기용 예시 화면</span></footer></div>
+<footer>v.1230.1 · 경계 통계청 · 도서관 서울도서관<span id="sample" hidden> · 둘러보기용 예시 화면</span></footer></div>
 <div id="toast" role="status" hidden></div>
 <aside id="sheet" aria-hidden="true"></aside>
 <main id="gate"><p>여는 중…</p></main>
@@ -224,6 +226,7 @@ const lineChips=()=>{$('#lines').innerHTML=`<button class="lc${line<0?' on':''}"
 </script><script>'use strict';
 const $=s=>document.querySelector(s),NS='http://www.w3.org/2000/svg';
 const el=(t,a,p)=>{const e=document.createElementNS(NS,t);for(const k in a)e.setAttribute(k,a[k]);p&&p.append(e);return e};
+const norm=s=>s.toLowerCase().replace(/\s+/g,'');
 const esc=s=>String(s).replace(/[&<>"]/g,c=>'&#'+c.charCodeAt(0)+';');
 const CATS=[
  ['식사','#b9492f','M7 3v18M4 3v5a3 3 0 0 0 6 0V3M17 21V3c-3 2-3 7-3 10h3'],
@@ -242,6 +245,32 @@ const SUBS=[
  ['카페','M5 8h11v6a5 5 0 0 1-5 5h-1a5 5 0 0 1-5-5zM16 10h2a2 2 0 0 1 0 5h-2M9 5V3M12.500 5V3'],
  ['술집','M7 3h10l-1 6a4 4 0 0 1-8 0zM12 13v7M8.500 20h7'],
  ['베이커리/디저트','M6 20v-8a4 4 0 0 1 1-7h10a4 4 0 0 1 1 7v8zM10 9l-1 3M14 9l-1 3']];
+/* 음식점(0) 안의 요리 종류. 이름을 보고 고르며, 확실하지 않으면 음식점으로 둠. 위에 있는 것부터 맞춰 봄 */
+const FOODS=[
+ ['fkor','한식','M4 12h16a8 7 0 0 1-16 0zM7 12a5 5 0 0 1 10 0M10 19h4'],
+ ['fwest','양식','M4 6c5-3 11-3 16 0l-8 15zM10 9v.1M14 10v.1M12 14v.1'],
+ ['fchn','중식','M4 16c0-5 4-9 8-9s8 4 8 9zM9 8.500l-1 4M12 7v5M15 8.500l1 4M3 19h18'],
+ ['fjpn','일식','M5 13c0-4 3-6 7-6s7 2 7 6M3 13h18v4H3zM10 7.500L9 13M14 7.500l1 5.500'],
+ ['fsea','동남아요리','M14 7c5 4 1 12-10 12 6-2 6-6 7-9 .500-2 1.500-3 3-3zM14 7c0-2 2-4 4-4'],
+ ['fbeef','소고기','M7 8C4 8 3 6 3 4c2 0 3 1 5 2h8c2-1 3-2 5-2 0 2-1 4-4 4v6a5 6 0 0 1-10 0zM10 16h4M10 11v.1M14 11v.1'],
+ ['fpork','돼지고기','M6 8L4 4l5 1.500a9 9 0 0 1 6 0L20 4l-2 4a8 8 0 1 1-12 0zM9 14.500a3 2.500 0 0 1 6 0 3 2.500 0 0 1-6 0zM9 10v.1M15 10v.1'],
+ ['fchick','닭고기','M10 14c-2-4 1-10 6-10 4 0 5 4 3 7-2 3-5 4-9 3zM10 14l-4 4M6 18a1.500 1.500 0 1 1-2-1 1.500 1.500 0 1 1 2 1 1.500 1.500 0 1 1 0 0'],
+ ['fsnack','분식','M12 2v3M8 5h8v5H8zM8 11h8v5H8zM12 16v6'],
+ ['fnood','면','M4 12h16a8 8 0 0 1-16 0zM8 12V6M11 12V6M14 12V6M5 6l15-2']];
+const FOOD_NAME=[
+ [/쌀국수|베트남|분짜|반미|월남|태국|타이(?!거|틀|밍|어)|똠[얌양]|인도네시아|말레이|싱가포르|나시고렝|에머이/,'fsea'],
+ [/중식|중화|중국|짜장|짬뽕|마라(?!톤|도)|훠궈|양꼬치|딤섬|탕수육|우육면|반점$|객잔|하이디라오|차이나/,'fchn'],
+ [/한식|국밥|백반|한정식|해장국|설렁탕|곰탕|갈비탕|갈비찜|감자탕|순대국|찌개|비빔밥|쌈밥|불고기|추어탕|생선구이|보리밥|순두부|두부집|낙지|[쭈주]꾸미|아[구귀]찜|게장|기사식당|솥밥|밥상/,'fkor'],
+ [/치킨|통닭|찜닭|닭|삼계탕|백숙/,'fchick'],
+ [/삼겹|돼지|흑돈|목살|족발|보쌈|오겹|항정|뒷고기|껍데기/,'fpork'],
+ [/한우|소고기|쇠고기|소갈비|우대갈비|차돌|육회|곱창|대창/,'fbeef'],
+ [/분식|떡볶이|김밥|라볶이|핫도그|엽떡/,'fsnack'],
+ [/스시|초밥|오마카세|일식|사시미|돈[까가]스|[카가]츠|텐동|규동|오코노미|타코야[끼키]|스키야키/,'fjpn'],
+ [/파스타|피자|스테이크|버거|이탈리|프렌치|비스트로|브런치|타코|경양식|레스토랑|트라토리아|pasta|pizza|burger|steak|bistro/i,'fwest'],
+ [/냉면|국수|우동|소바|라멘|라면|메밀|밀면|쫄면|누들|noodle|ramen/i,'fnood']];
+const foodOf=t=>FOOD_NAME.find(([x])=>x.test(t))?.[1],isFood=s=>typeof s=='string'&&FOODS.some(f=>f[0]==s);
+/* 음식점을 고르면 그 안의 요리도 함께. 고른 것을 다시 누르면 한 단계 위로 */
+const inSub=(p,s)=>p.sub===s||s===0&&isFood(p.sub),upOf=s=>isFood(s)?0:-1;
 /* 예산: 하나(won)나 가격대(won~won2)로 고름. 고르지 않으면 값을 두지 않음. v.1228.17의 4단계(cost)는 읽을 때만 새 단계로 바꿔 보여 주고, 다시 고르면 won으로 저장 */
 const COST=['무료','1만원 내외','2만원 내외','3만원 내외','5만원 초과'],PRICE=['무료','1만원','2만원','3만원','5만원 초과'],OLD_COST=[0,1,3,4];
 const costOf=p=>p.won??OLD_COST[p.cost],costTop=p=>p.won2??costOf(p),costRange=p=>COST.map((_,i)=>i).filter(i=>i>=costOf(p)&&i<=costTop(p)),costName=(a,b=a)=>a==null?'':b>a?PRICE[a]+'~'+PRICE[b]:COST[a],costText=p=>costName(costOf(p),costTop(p));
@@ -252,12 +281,12 @@ const WAVE='M3 8q3-3 6 0t6 0 6 0M3 14q3-3 6 0t6 0 6 0M3 20q3-3 6 0t6 0 6 0';
 /* 처음부터 있는 세부 분류의 그림. 직접 만든 것은 분류 그림을 씀 */
 const ICON={cpark:WAVE,cgreen:'M12 21v-6M12 3l6 9h-3l3 4H6l3-4H6z',cshop:'M6 8h12l1 12H5zM9 8a3 3 0 0 1 6 0',cperf:'M3 5h18v11H3zM8 20h8M12 16v4M10 8l5 2.500-5 2.500z',cexp:'M12 3v5M12 16v5M3 12h5M16 12h5M6 6l3 3M15 15l3 3M18 6l-3 3M9 15l-3 3',cart:'M4 5h16v14H4zM7 16l4-5 3 3 2-2 2 4',cplant:'M12 21V10M12 15c-5 0-7-3-7-7 4 0 7 2 7 7zM12 11c0-4 3-6 7-6 0 4-2 7-7 6',cpalace:'M3 9c3 0 6-2 9-5 3 3 6 5 9 5M5 9v10M19 9v10M9 19v-6h6v6M3 19h18',clib:'M5 4h4v16H5zM9 7h4v13H9zM14 6l3.500-1 3.500 14-3.500 1z',cstudy:'M5 5h14v10H5zM3 19h18'};
 /* 처음부터 있는 세부 분류의 순서. 같은 이름으로 직접 만든 것도 같은 자리와 그림을 씀 */
-const baseSub=s=>NATURE_SUBS.findIndex(n=>n.id==s.id||n.cat==s.cat&&n.name==s.name),rankSub=s=>(baseSub(s)+99)%99,catOfSub=v=>typeof v=='number'?0:subs.find(s=>s.id==v)?.cat;
-const subsOf=c=>[...(c?[]:[0,1,3,2].map(id=>({id,name:SUBS[id][0],d:SUBS[id][1]}))),...subs.filter(s=>s.cat==c).sort((a,b)=>rankSub(a)-rankSub(b)).map(s=>({...s,d:ICON[NATURE_SUBS[baseSub(s)]?.id]||CATS[c][2]}))];
+const baseSub=s=>NATURE_SUBS.findIndex(n=>n.id==s.id||n.cat==s.cat&&n.name==s.name),rankSub=s=>(baseSub(s)+99)%99,catOfSub=v=>typeof v=='number'||isFood(v)?0:subs.find(s=>s.id==v)?.cat;
+const subsOf=c=>[...(c?[]:[0,1,3,2].flatMap(id=>[{id,name:SUBS[id][0],d:SUBS[id][1]},...(id?[]:FOODS.map(([id,name,d])=>({id,name,d,up:0})))])),...subs.filter(s=>s.cat==c).sort((a,b)=>rankSub(a)-rankSub(b)).map(s=>({...s,d:ICON[NATURE_SUBS[baseSub(s)]?.id]||CATS[c][2]}))];
 const subOf=p=>subsOf(p.cat).find(s=>s.id===p.sub),kindSvg=(p,color)=>svg((subOf(p)||{d:CATS[p.cat][2]}).d,color);
 const kind=p=>{const s=subOf(p),c=CATS[p.cat][0];return s?c+' · '+s.name:UP[p.cat]?CATS[topOf(p.cat)][0]+' · '+c:c},subId=v=>isNaN(v)?v:+v;
 /* 태그: 분류와 세부 분류가 같은 장소끼리 같이 씀 */
-const tagsOf=p=>tags.filter(t=>t.cat==p.cat&&t.sub===p.sub),tagNames=p=>tagsOf(p).filter(t=>p.tags.includes(t.id)).map(t=>'#'+t.name);
+const tagsOf=p=>tags.filter(t=>t.cat==p.cat&&inSub(p,t.sub)),tagNames=p=>tagsOf(p).filter(t=>p.tags.includes(t.id)).map(t=>'#'+t.name);
 
 const lineDot=i=>`<b class="ln" style="--c:${LINES[i][1]};--t:${LINES[i][2]}">${LINES[i][0]}</b>`;
 /* 역 이름은 끝의 '역'을 뺀 채로 저장하고 보여 줄 때 붙임 */
@@ -346,13 +375,13 @@ function term(p){if(!p.rep||!p.beg&&!p.end)return null;const t=today(),nice=s=>s
  const on=p.beg<=e?cur>=b&&cur<=z:cur>=b||cur<=z,s=p.rep==2?dd(nice(p.beg),nice(e)==nice(p.beg)?'':nice(e)):dd(+p.beg,+e==+p.beg?'':+e)+'일';
  const go=next(0)>t?next(0):next(1);return{text:REP[p.rep]+' '+s,past:false,wait:on?0:(utc(go)-utc(t))/864e5}}
 const past=p=>!!term(p)?.past,phase=p=>{const t=term(p);return!t?'':t.past?'종료':t.wait?'D-'+t.wait:'진행 중'},when=p=>term(p)?`<i class="when">${termText(p)}</i>`:'',termText=p=>{const t=term(p);return t?t.text+' · '+phase(p):''};
-const norm=s=>s.toLowerCase().replace(/\s+/g,''),wished=p=>!!p.wish&&!p.been,state=p=>p.been?'다녀온 곳':wished(p)?'위시':'';
-const inCat=p=>filter<0||(subFilter===-1?under(p.cat,filter):p.cat==filter&&p.sub===subFilter),hit=(p,q)=>norm([p.name,p.memo,MAP.gu[p.gu].n,CATS[topOf(p.cat)][0],kind(p),state(p),costText(p),...costRange(p).map(i=>COST[i]),termText(p),...tagNames(p),...p.st.map(n=>n+'역')].join(' ')).replace(/#/g,'').includes(q);
+const wished=p=>!!p.wish&&!p.been,state=p=>p.been?'다녀온 곳':wished(p)?'위시':'';
+const inCat=p=>filter<0||(subFilter===-1?under(p.cat,filter):p.cat==filter&&inSub(p,subFilter)),hit=(p,q)=>norm([p.name,p.memo,MAP.gu[p.gu].n,CATS[topOf(p.cat)][0],kind(p),isFood(p.sub)&&SUBS[0][0],state(p),costText(p),...costRange(p).map(i=>COST[i]),termText(p),...tagNames(p),...p.st.map(n=>n+'역')].join(' ')).replace(/#/g,'').includes(q);
 const opt=(on,a,i,t,d,c)=>`<button class="chip${d?'':' t'}${on?' on':''}"${c?` style="${hue(c)}"`:''} data-a="${a}" data-v="${i}" aria-pressed="${on}">${d?svg(d):''}${t}</button>`;
 const catBtn=(a,i,on,n='')=>opt(on,a,i,CATS[i][0]+n,CATS[i][2],CATS[i][1]),catChips=(a,v)=>TOP.map(i=>catBtn(a,i,i==topOf(v))).join('');
 /* 세부 분류 단추: 여가는 쇼핑·공연·체험 다음에 역사 및 문화시설·자연이 오고, 둘 중 하나를 고르면 그 안의 것이 이어짐. show로 보일 것을 거르고 num으로 개수를 붙임 */
-function subRows(aCat,aSub,c,v,show=()=>true,num=()=>''){const row=k=>subsOf(k).filter(s=>show(k,s.id)).map(s=>opt(c==k&&s.id===v,aSub,s.id,esc(s.name)+num(k,s.id),s.d,CATS[k][1])).join(''),t=topOf(c);
- return[row(t)+(KIDS[t]||[]).filter(k=>show(k)).map(k=>catBtn(aCat,k,c==k,num(k))).join(''),t==c?'':row(c)]}
+function subRows(aCat,aSub,c,v,show=()=>true,num=()=>''){const row=(k,up)=>subsOf(k).filter(s=>s.up===up&&show(k,s.id)).map(s=>opt(c==k&&(s.id===v||s.id===0&&isFood(v)),aSub,s.id,esc(s.name)+num(k,s.id),s.d,CATS[k][1])).join(''),t=topOf(c);
+ return[row(t)+(KIDS[t]||[]).filter(k=>show(k)).map(k=>catBtn(aCat,k,c==k,num(k))).join(''),t!=c?row(c):!c&&(v===0||isFood(v))?row(0,0):'']}
 const STAR='M12 3l2.700 5.700 6.300.8-4.600 4.300 1.200 6.200L12 17l-5.600 3 1.200-6.200L3 9.500l6.300-.8z';
 /* 별점: 누른 별을 다시 누르면 지워짐 */
 const stars=(n,a)=>`<div class="stars" role="group" aria-label="평점">${[1,2,3,4,5].map(i=>`<button class="${i<=n?'on':''}" data-a="${a}" data-v="${i}" aria-label="${i}점" aria-pressed="${i==n}">${svg(STAR)}</button>`).join('')}<em>${n?n+'점':''}</em></div>`;
@@ -365,41 +394,54 @@ function chips(){$('#cats').innerHTML=opt(filter<0,'all','','전체')+catChips('
 const showOn=t=>{const b=[...t.querySelectorAll('.on')].at(-1);if(b)t.scrollLeft=b.offsetLeft-t.offsetLeft-60}
 function setFilter(c,s=-1){showAll=false;filter=c;subFilter=s;chips()}
 /* 아직 아무도 고르지 않은 기본 장소는 자연·역사 및 문화시설·도서관을 직접 고르거나 이름으로 찾을 때만 보임 */
-const hidden=p=>!p.recs.length&&filter!=(UP[p.cat]?p.cat:-9)&&subFilter!==p.sub,visible=(p,q)=>hidden(p)?!!q&&inCat(p)&&norm(p.name).includes(q):inCat(p)&&(!q||hit(p,q));
+const hidden=p=>!p.recs.length&&filter!=(UP[p.cat]?p.cat:-9)&&subFilter!==p.sub,seen=(p,q)=>hidden(p)?!!q&&inCat(p)&&norm(p.name).includes(q):inCat(p)&&(!q||hit(p,q)),visible=(p,q)=>seen(p,q)&&okFlt(p);
+/* 필터: 예산·역·상태·별점(웹은 친구도)으로 거르고, 목록을 묶는 기준(by)을 바꿈. 한 줄 안에서는 하나라도 맞으면 되고, 줄끼리는 모두 맞아야 함 */
+const NONE='x',flt={by:'cls',open:false,won:new Set,st:new Set,me:new Set,top:new Set,who:new Set},score=p=>p.avg??p.rate??0,people=()=>[...S.people].map(([i,p])=>[i,dot(i)+esc(p.nick)]);
+const FACET={won:p=>costOf(p)==null?[NONE]:costRange(p).map(String),st:p=>p.st.length?p.st:[NONE],me:p=>[p.been?'been':'new',...(wished(p)?['wish']:[])],top:p=>score(p)>=4?['4']:[],who:p=>(p.recs||[]).map(r=>r.by)};
+const okFlt=(p,skip)=>Object.keys(FACET).every(k=>k==skip||!flt[k].size||k=='st'&&stn||FACET[k](p).some(v=>flt[k].has(v))),fltN=()=>Object.keys(FACET).reduce((n,k)=>n+flt[k].size,0),clearFlt=()=>{for(const k in FACET)flt[k].clear()};
+const BY=[['cls','분류별'],['won','가격대별'],['st','역별'],['top','별점순']];
+function fltPanel(q){const l=places.filter(p=>here(p)&&seen(p,q)),row=(t,ks)=>{const h=ks.map(([k,vs])=>{const m=l.filter(p=>okFlt(p,k));return vs.map(([v,n])=>{const c=m.filter(p=>FACET[k](p).includes(v)).length;return c||flt[k].has(v)?opt(flt[k].has(v),'fset',esc(k+':'+v),`${n} <em>${c}</em>`):''}).join('')}).join('');return h&&`<div class="fr"><p>${t}</p><div class="tabs">${h}</div></div>`};
+ const cnt=new Map;for(const p of l)for(const n of p.st)cnt.set(n,(cnt.get(n)||0)+1);
+ return`<div class="flt"><div class="fr"><p>묶기</p><div class="tabs">${BY.filter(([v])=>v!='st'||!stn).map(([v,t])=>opt(flt.by==v,'fby',v,t)).join('')}</div></div>${row('예산',[['won',[...COST.map((t,i)=>[String(i),t]),[NONE,'안 적은 곳']]]])}${stn?'':row('역',[['st',[...[...cnt].sort((a,b)=>b[1]-a[1]||a[0].localeCompare(b[0],'ko')).map(([n])=>[n,esc(n)+'역']),[NONE,'안 적은 곳']]]])}${row('상태',[['me',[['wish','위시'],['been','다녀온 곳'],['new','안 가본 곳']]],['top',[['4','별점 4점 이상']]]])}${row('친구',[['who',people()]])}<div class="fe">${fltN()?'<button class="txt" data-a="fclear">모두 풀기</button>':''}<button class="chip t on" data-a="fopen">${l.filter(p=>okFlt(p)).length}곳 보기</button></div></div>`}
 const here=p=>(sel<0||p.gu==sel)&&(!stn||atSt(p,stn)),matches=q=>places.filter(p=>visible(p,q)&&here(p));
 /* 목록 안의 분류 버튼: 지금 구·역·검색어에 있는 분류만 개수와 함께 */
-function tabs(q){const l=places.filter(p=>here(p)&&(!q||hit(p,q))),num=f=>`<em>${l.filter(f).length}</em>`,cs=TOP.filter(i=>l.some(p=>under(p.cat,i)));if(!cs.length||cs.length<2&&filter<0&&!l.some(hidden))return'';
- const at=(k,s)=>p=>p.cat==k&&(s==null||p.sub===s),rows=filter<0?[]:subRows('lcat','lsub',filter,subFilter,(k,s)=>l.some(at(k,s)),(k,s)=>num(at(k,s)));
+function tabs(q){const l=places.filter(p=>here(p)&&(!q||hit(p,q))&&okFlt(p)),num=f=>`<em>${l.filter(f).length}</em>`,cs=TOP.filter(i=>l.some(p=>under(p.cat,i)));if(!cs.length||cs.length<2&&filter<0&&!l.some(hidden))return'';
+ const at=(k,s)=>p=>p.cat==k&&(s==null||inSub(p,s)),rows=filter<0?[]:subRows('lcat','lsub',filter,subFilter,(k,s)=>l.some(at(k,s)),(k,s)=>num(at(k,s)));
  return`<div class="tabs" role="group" aria-label="목록 분류">${opt(filter<0,'lcat',-1,'전체')}${cs.map(i=>catBtn('lcat',i,topOf(filter)==i,num(p=>under(p.cat,i)))).join('')}</div>`
  +rows.filter(r=>r.split('</button>').length>2||r.includes('lcat')).map(r=>`<div class="tabs" role="group" aria-label="목록 세부 분류">${r}</div>`).join('')}
+/* 묶는 기준이 가격대·역·별점일 때. 역이 여러 개인 곳은 역마다 한 번씩 나옴 */
+function byGroups(l){if(flt.by=='won'){const k=p=>costOf(p)==null?99:costOf(p)*10+costTop(p);return[...new Set(l.map(k))].sort((a,b)=>a-b).map(v=>{const m=l.filter(p=>k(p)==v);return[costText(m[0])||'예산 안 적은 곳',m]})}
+ if(flt.by=='top')return[...new Set(l.map(p=>Math.floor(score(p))))].sort((a,b)=>b-a).map(v=>[v?v+'점대':'별점 없는 곳',l.filter(p=>Math.floor(score(p))==v).sort((a,b)=>score(b)-score(a))]);
+ const m=new Map;for(const p of l)for(const n of p.st.length?p.st:[''])if(!flt.st.size||flt.st.has(n||NONE))m.set(n,[...(m.get(n)||[]),p]);return[...m].sort((a,b)=>!a[0]-!b[0]||b[1].length-a[1].length||a[0].localeCompare(b[0],'ko')).map(([n,x])=>[n?stLabel(n):'역 안 적은 곳',x])}
 /* 전체를 볼 때는 분류별로, 분류 하나를 볼 때는 세부 분류별로 묶음 */
-function groups(l){const cat=c=>[UP[c]&&filter<0?CATS[topOf(c)][0]+' · '+CATS[c][0]:CATS[c][0],p=>p.cat==c,c],by=filter<0?ORDER.map(cat):subFilter===-1?[...subsOf(filter).map(s=>[s.name,p=>p.cat==filter&&p.sub===s.id,filter]),['그 밖',p=>p.cat==filter&&!subOf(p),filter],...(KIDS[filter]||[]).map(cat)]:[['',()=>true]];
+function groups(l){if(flt.by!='cls'&&!(flt.by=='st'&&stn))return byGroups(l).map(([t,m])=>`<h3 class="by">${t} <em>${m.length}</em></h3><div class="grid">${m.map(p=>cell(p)).join('')}</div>`).join('');const cat=c=>[UP[c]&&filter<0?CATS[topOf(c)][0]+' · '+CATS[c][0]:CATS[c][0],p=>p.cat==c,c],by=filter<0?ORDER.map(cat):subFilter===-1?[...subsOf(filter).map(s=>[s.name,p=>p.cat==filter&&p.sub===s.id,filter]),['그 밖',p=>p.cat==filter&&!subOf(p),filter],...(KIDS[filter]||[]).map(cat)]:subFilter===0?[...FOODS.map(([i,n])=>[n,p=>p.sub===i,0]),['그 밖의 음식점',p=>p.sub===0,0]]:[['',()=>true]];
  const g=by.map(([t,f,c])=>[t,l.filter(f),c]).filter(x=>x[1].length);return g.map(([t,m,c])=>(g.length>1?`<h3${c==null?'':` class="ct" style="${hue(CATS[c][1])}"`}>${esc(t)} <em>${m.length}</em></h3>`:'')+`<div class="grid">${m.map(p=>cell(p)).join('')}</div>`).join('')}
 const HEART='M12 20C5 15 3 12 3 8.500a4.500 4.500 0 0 1 9-1 4.500 4.500 0 0 1 9 1C21 12 19 15 12 20z';
 const heart=p=>p.been?'':`<button class="x ht${p.wish?' on':''}" data-a="wish" data-v="${p.id}" aria-label="위시${p.wish?'에서 빼기':'에 담기'}" aria-pressed="${!!p.wish}">${svg(HEART)}</button>`;
 /* 목록 한 줄: 왼쪽은 분류 그림, 오른쪽은 예산과 기간이 있는 표 모양 */
 const cell=(p,gu=sel<0)=>`<div class="cell${past(p)?' past':''}" style="${hue(CATS[p.cat][1])}"><button class="tk" data-a="place" data-v="${p.id}"><i class="stub">${kindSvg(p)}</i><span>${esc(p.name)}<small>${[p.avg&&`<b class="rate">${svg(STAR)}${p.avg}</b>`,p.recs.length&&`<b class="pk1">${dots(p)}${esc(pickText(p))}</b>`,gu&&MAP.gu[p.gu].n,p.st.length&&esc(p.st[0])+'역'].filter(Boolean).join(' · ')||esc(kind(p))}</small></span><em>${costText(p).replace(/ .*/,'')}${term(p)?`<small>${phase(p)}</small>`:''}</em></button>${heart(p)}</div>`;
 const words=()=>norm(query).replace(/#/g,'');
+let fltX=[];
 function render(){const q=words(),l=matches(q);
  const n=MAP.gu.map(()=>0);for(const p of places)if(visible(p,q))n[p.gu]++;
  guLabels.forEach((b,i)=>{b.n=n[i];b.parts=n[i]?tally(places.filter(p=>p.gu==i&&visible(p,q))):[];b.key=''});
  const rank=l=>2*(l==guLabels[sel])+(l.n>0);labels.sort((a,b)=>rank(b)-rank(a)); // 자리가 모자라면 고른 구, 개수가 있는 구 이름을 먼저 보여줌
  guEls.forEach((e,i)=>e.classList.toggle('on',i==sel));$('#sel').setAttribute('d',sel<0?'':MAP.gu[sel].d);
- const on=sel>=0||!!stn||showAll||!!q||filter>=0&&!metro,L=$('#list');L.hidden=!on;document.body.classList.toggle('listed',on);$('#clear').hidden=!query;
+ const on=sel>=0||!!stn||showAll||!!q||filter>=0&&!metro,F=fltN(),L=$('#list');L.hidden=!on;document.body.classList.toggle('listed',on);$('#clear').hidden=!query;
  if(on){const near=q?[...[...STATIONS.keys()].filter(n=>(n+'역').includes(q)).sort((a,b)=>a.length-b.length).slice(0,3).map(n=>[n+'역',n]),...MAP.gu.map((g,i)=>[g.n,i]),...MAP.hood].filter(a=>norm(a[0]).includes(q)).slice(0,7):[];
-  const tab=tabs(q);L.innerHTML=`<div class="top"><h2>${q?'검색 결과':stn?stLabel(stn):sel>=0?MAP.gu[sel].n:subFilter!==-1?esc(subOf({cat:filter,sub:subFilter}).name):filter<0?'전체':CATS[filter][0]} <em>${l.length}</em></h2>${l.length?`<button class="x sh" data-a="shareList" aria-label="이 목록 공유">${svg(SHARE)}</button>`:''}<button class="x" data-a="fit" aria-label="닫기">×</button></div>`
-  +(near.length?`<div class="wrap">${near.map(([t,g])=>isNaN(g)?`<button class="stn" data-a="stn" data-v="${g}">${stLabel(g)}</button>`:`<button class="chip t" data-a="gu" data-v="${g}">${t}${t==MAP.gu[g].n?'':` · ${MAP.gu[g].n}`}</button>`).join('')}</div>`:'')
+  const tab=tabs(q);L.innerHTML=`<div class="top"><h2>${q?'검색 결과':stn?stLabel(stn):sel>=0?MAP.gu[sel].n:subFilter!==-1?esc(subOf({cat:filter,sub:subFilter}).name):filter<0?'전체':CATS[filter][0]} <em>${l.length}</em></h2><button class="chip t fb${F?' on':''}" data-a="fopen" aria-expanded="${flt.open}">${svg('M4 6h16M7 12h10M10 18h4')}필터${F?' '+F:''}</button>${l.length?`<button class="x sh" data-a="shareList" aria-label="이 목록 공유">${svg(SHARE)}</button>`:''}<button class="x" data-a="fit" aria-label="닫기">×</button></div>`
+  +(flt.open?fltPanel(q):'')+(near.length?`<div class="wrap">${near.map(([t,g])=>isNaN(g)?`<button class="stn" data-a="stn" data-v="${g}">${stLabel(g)}</button>`:`<button class="chip t" data-a="gu" data-v="${g}">${t}${t==MAP.gu[g].n?'':` · ${MAP.gu[g].n}`}</button>`).join('')}</div>`:'')
   +tab+(l.length?groups(l.sort((a,b)=>past(a)-past(b)||a.name.localeCompare(b.name,'ko')))
-  :near.length?'':`<p class="none">${places.some(p=>here(p)&&inCat(p)&&hidden(p))?'기본 장소는 위에서 자연·역사 및 문화시설·도서관을 누르면 보여요':q?'찾은 곳이 없어요':'아직 추천한 곳이 없어요'}</p>`);
- L.querySelectorAll('.tabs').forEach(showOn)}
+  :near.length?'':`<p class="none">${F?'필터에 맞는 곳이 없어요':places.some(p=>here(p)&&inCat(p)&&hidden(p))?'기본 장소는 위에서 자연·역사 및 문화시설·도서관을 누르면 보여요':q?'찾은 곳이 없어요':'아직 추천한 곳이 없어요'}</p>`);
+ L.querySelectorAll('.tabs').forEach(showOn);const f=L.querySelector('.flt');if(f)f.querySelectorAll('.tabs').forEach((t,i)=>{if(fltX[i])t.scrollLeft=fltX[i]})}
  if(metro)metroCounts();if(nv)nvDraw();paint()}
 function setQuery(s){query=s;if($('#q').value!=s)$('#q').value=s}
 /* 지도 ↔ 지하철역 전환. 켤 때마다 노선 전체부터 */
 function setMode(on){if(on)setNv(false);if(metro==on)return;metro=on;stn='';if(on){line=-1;sel=-1;lineChips()}document.body.classList.toggle('metro',on);$('#mode').innerHTML=modeChips();$('#fit').textContent=on?'노선 전체':'서울 전체';if(!on)resize()}
 /* 약도(구 지도) · 상세지도(네이버) · 지하철역. 상세지도는 따로 열리는 화면이라 켜짐 표시가 없음 */
 const modeChips=()=>[['gu','약도',!metro&&!nv],...(S.nkey||S.owner?[['nv','상세지도',nv]]:[]),['metro','지하철역',metro]].map(([v,t,on])=>`<button data-a="${on?'none':'mode'}" data-v="${v}" class="${on?'on':''}" aria-pressed="${on}">${t}</button>`).join('');
-function select(g){setQuery('');setMode(false);sel=g;hide();render();home()}
-function reset(){if(metro&&line>=0){line=-1;lineChips()}setQuery('');sel=-1;stn='';setFilter(-1);hide();render();home()}
+function select(g){setQuery('');flt.st.clear();setMode(false);sel=g;hide();render();home()}
+function reset(){if(metro&&line>=0){line=-1;lineChips()}setQuery('');sel=-1;stn='';clearFlt();flt.open=false;setFilter(-1);hide();render();home()}
 
 /* 옆 창과 붙여넣기: 앱과 같은 코드 */
 function sheet(h){const s=$('#sheet'),was=open();s.innerHTML=h;s.scrollTop=0;s.setAttribute('aria-hidden','false');document.body.classList.add('open');if(!was)home()}
@@ -411,6 +453,7 @@ const linkBtn=u=>`<button class="go" data-a="link" data-v="${esc(u)}">${svg(OUT)
 const stHints=()=>{const q=bare(stq),l=findSt(stq).filter(n=>!draft.st.includes(n));return l.map(n=>`<button class="stn" data-a="stadd" data-v="${n}">${stLabel(n)}</button>`).join('')+(q&&!STATIONS.has(q)&&!draft.st.includes(q)?`<button class="chip t" data-a="stadd" data-v="${esc(q)}">‘${esc(q)}역’ 그대로 넣기</button>`:'')};
 const addSt=n=>{if(n&&draft.st.length<MAXS&&!draft.st.includes(n))draft.st.push(n);stq=''};
 const guessCls=name=>{const id=natureOf(name),n=NATURE_SUBS.find(s=>s.id==id),x=n&&(subs.find(s=>s.id==id)||subs.find(s=>s.cat==n.cat&&s.name==n.name));return x?{cat:x.cat,sub:x.id}:null};
+const guessAll=name=>{const f=FOOD.find(([x])=>x.test(name)),r=!f&&guessCls(name),k=!f&&!r&&foodOf(name);return f?{cat:0,sub:f[1]}:r||(k?{cat:0,sub:k}:null)};
 function parse(t){const link=toLink(t),ls=t.replace(/https?:\/\/\S+/g,'').split('\n').map(s=>s.trim()).filter(s=>s&&s!=t.trim()&&!/^\[.*\]$/.test(s)),insta=/instagram\.com/.test(link);
  const adr=ls.find(s=>/[가-힣]+구(\s|$)/.test(s)),g=adr&&!/^(부산|대구|인천|광주|대전|울산|세종|경기|강원|충|전|경|제주)/.test(adr)?MAP.gu.findIndex(q=>adr.split(/\s+/).includes(q.n)):-1;
  const own=t.startsWith('[서울 아카이브')&&(t.match(/^메모: ([\s\S]*?)(?=\n\n|\nhttps?:|$(?![\s\S]))/m)||['',''])[1];
@@ -557,7 +600,7 @@ const pickText=p=>pickOf(p.recs[0].by)+(p.recs.length>1?` +${p.recs.length-1}`:'
 function build(){const by=new Map;places=S.base.map(b=>({base:b,recs:[],tags:[]}));for(const p of places)by.set('n'+keyOf(p.base),p);
  for(const r of[...S.recs].sort((a,b)=>a.at-b.at)){const ks=['n'+keyOf(r),r.link&&'l'+r.link].filter(Boolean);let p=ks.map(k=>by.get(k)).find(Boolean);if(!p){p={recs:[],tags:[]};places.push(p)}ks.forEach(k=>by.set(k,p));p.recs.push(r)}
  for(const p of places){const f=p.base||p.recs[0],me=mineIn(p),won=[f,...p.recs].flatMap(r=>[r.won,r.won2]).filter(x=>x!=null),stars=p.recs.filter(r=>r.rate).map(r=>r.rate),any=k=>p.recs.find(r=>r[k])?.[k]||'';
-  Object.assign(p,{id:f.id,name:f.name,gu:f.gu,cat:f.cat,sub:f.sub,st:[...new Set([f,...p.recs].flatMap(r=>r.st))].slice(0,MAXS),link:any('link'),adr:any('adr')||f.adr,info:p.base?.info||'',wish:!!me?.wish,been:!!me?.been,
+  Object.assign(p,{id:f.id,name:f.name,gu:f.gu,cat:f.cat,sub:f.cat||f.sub!==0?f.sub:p.recs.find(r=>!r.cat&&isFood(r.sub))?.sub||foodOf(f.name)||0,st:[...new Set([f,...p.recs].flatMap(r=>r.st))].slice(0,MAXS),link:any('link'),adr:any('adr')||f.adr,info:p.base?.info||'',wish:!!me?.wish,been:!!me?.been,
    stars:stars.length,avg:stars.length?+(stars.reduce((a,b)=>a+b)/stars.length).toFixed(1):0,memo:p.recs.map(r=>pickOf(r.by)+' '+r.text).join(' ')+' '+(p.base?.info||'')});if(won.length){p.won=Math.min(...won);if(Math.max(...won)>p.won)p.won2=Math.max(...won)}}}
 function changed(){build();render();$('#mode').innerHTML=modeChips();const v=S.groups.get(S.view);$('#gv').hidden=!v;if(v)$('#gv').innerHTML=`${esc(v.name)}만 보는 중 <b>×</b>`;if(open()&&!draft){const p=shownKey&&places.find(p=>keyOf(p)==shownKey);if(p)detail(p);else if(shownKey)hide();else if($('#club')&&S.mine&&!typing()){const y=$('#sheet').scrollTop;act.club();$('#sheet').scrollTop=y}}}
 
@@ -582,7 +625,7 @@ function mark(v,f){const p=places.find(p=>p.id==v)||places.find(p=>keyOf(p)==sho
 const blank=()=>({name:'',gu:sel,cat:Math.max(0,filter),sub:subFilter!==-1?subFilter:filter>0?-1:0,st:[],link:'',adr:'',text:'',wish:true,been:false,rate:0,tags:[]});
 let auto=null;
 function start(o={}){if(stn&&!o.name)o={st:[stn],gu:places.find(p=>p.st.includes(stn))?.gu??-1,...o};stq='';shownKey='';draft={...blank(),...o};auto=o.id||o.name?null:{cat:draft.cat,sub:draft.sub};form()}
-function autoCls(){if(!auto)return;const f=FOOD.find(([x])=>x.test(draft.name));Object.assign(draft,f?{cat:0,sub:f[1]}:guessCls(draft.name)||auto)}
+function autoCls(){if(!auto)return;Object.assign(draft,guessAll(draft.name)||auto)}
 function clsForm(){const d=draft,rows=subRows('dcat','dsub',d.cat,d.sub);return`<label>분류</label><div class="wrap">${catChips('dcat',d.cat)}</div><label>세부 분류</label><div class="wrap">${rows[0]}</div>${rows[1]?`<div class="wrap subs">${rows[1]}</div>`:''}`}
 function form(){autoCls();const d=draft,y=open()?$('#sheet').scrollTop:0;
  sheet(top_(d.id?'고치기':'추천하기')+`<label for="fl">링크</label><div class="linkbox">${toLink(d.link)?linkBtn(d.link)+'<button class="x" data-a="unlink" aria-label="링크 지우기">×</button>':`<input id="fl" placeholder="네이버 지도에서 복사한 것" value="${esc(d.link)}"><button class="chip t" data-a="paste">붙여넣기</button>`}</div><p class="err err0" role="alert"></p>
@@ -616,9 +659,11 @@ const here_=()=>location.origin+location.pathname,send=async(t,ok)=>{if(navigato
 const cardText=p=>[p.name,MAP.gu[p.gu].n+' · '+kind(p)+(p.avg?` · ★${p.avg}`:''),p.link].filter(Boolean).join('\n');
 /* 구글 로그인이 안 될 때의 안내 */
 const LOGIN={'auth/popup-blocked':'로그인 창이 막혔어요. 브라우저에서 팝업을 허용하고 다시 눌러 주세요.','auth/popup-closed-by-user':'로그인 창이 닫혔어요. 다시 눌러 주세요.','auth/cancelled-popup-request':'','auth/unauthorized-domain':'이 주소가 아직 등록되지 않았어요. Firebase의 승인된 도메인에 '+location.hostname+'을 넣어 주세요.','auth/operation-not-allowed':'Firebase에서 구글 로그인이 아직 켜지지 않았어요.','auth/web-storage-unsupported':'이 앱 안에서는 로그인할 수 없어요. 크롬이나 삼성 인터넷, 사파리에서 열어 주세요.','auth/operation-not-supported-in-this-environment':'이 앱 안에서는 로그인할 수 없어요. 크롬이나 삼성 인터넷, 사파리에서 열어 주세요.'};
-const act={none(){},async login(v,b){const er=$('#gate .err');er.textContent='';b.disabled=true;try{await db.login()}catch(x){console.warn(x);b.disabled=false;er.textContent=LOGIN[x.code]??FAIL;return}await come()},shareList(){send(matches(words()).map(cardText).join('\n\n'),'복사했어요')},mode(v){v??=metro?'gu':'metro';if(v=='nv'&&!S.nkey){act.club();$('#nk').scrollIntoView({block:'center'});return $('.errk').textContent='먼저 네이버 Key ID를 넣어 주세요.'}setNv(v=='nv');setMode(v=='metro');reset();resize()},line(v){line=line==+v?-1:+v;stn='';hide();setQuery('');lineChips();render();home()},stn(v){setQuery('');pickStation(v)},all(){const was=showAll;setFilter(-1);showAll=!was;render();home()},
- cat(v){v=+v;setFilter(filter==v?UP[v]??-1:v);render();home()},sub(v){v=subId(v);setFilter(catOfSub(v),subFilter===v?-1:v);render();home()},
- lcat(v){v=+v;setFilter(v==filter?UP[v]??-1:v);if((filter<0||metro)&&sel<0&&!stn&&!words())showAll=true;$('#list').scrollTop=0;render();home()},lsub(v){v=subId(v);setFilter(catOfSub(v),subFilter===v?-1:v);if(metro&&!stn&&!words())showAll=true;$('#list').scrollTop=0;render();home()},
+const act={none(){},async login(v,b){const er=$('#gate .err');er.textContent='';b.disabled=true;try{await db.login()}catch(x){console.warn(x);b.disabled=false;er.textContent=LOGIN[x.code]??FAIL;return}await come()},fopen(){flt.open=!flt.open;$('#list').scrollTop=0;render();home()},fby(v){flt.by=v;act.fkeep()},fset(v){const k=v.slice(0,v.indexOf(':')),x=v.slice(k.length+1);flt[k].has(x)?flt[k].delete(x):flt[k].add(x);act.fkeep()},fclear(){clearFlt();act.fkeep()},
+ /* 누른 단추 줄이 제자리에 있게 다시 그림 */
+ fkeep(){const L=$('#list'),y=L.scrollTop;fltX=[...L.querySelectorAll('.flt .tabs')].map(t=>t.scrollLeft);render();fltX=[];L.scrollTop=y},shareList(){send(matches(words()).map(cardText).join('\n\n'),'복사했어요')},mode(v){v??=metro?'gu':'metro';if(v=='nv'&&!S.nkey){act.club();$('#nk').scrollIntoView({block:'center'});return $('.errk').textContent='먼저 네이버 Key ID를 넣어 주세요.'}setNv(v=='nv');setMode(v=='metro');reset();resize()},line(v){line=line==+v?-1:+v;stn='';hide();setQuery('');lineChips();render();home()},stn(v){setQuery('');pickStation(v)},all(){const was=showAll;setFilter(-1);showAll=!was;render();home()},
+ cat(v){v=+v;setFilter(filter==v?UP[v]??-1:v);render();home()},sub(v){v=subId(v);setFilter(catOfSub(v),subFilter===v?upOf(v):v);render();home()},
+ lcat(v){v=+v;setFilter(v==filter?UP[v]??-1:v);if((filter<0||metro)&&sel<0&&!stn&&!words())showAll=true;$('#list').scrollTop=0;render();home()},lsub(v){v=subId(v);setFilter(catOfSub(v),subFilter===v?upOf(v):v);if(metro&&!stn&&!words())showAll=true;$('#list').scrollTop=0;render();home()},
  gu(v){select(+v)},fit(){reset()},clear(){setQuery('');render();home()},close(){shownKey='';hide()},add(){start()},
  place(v){detail(find(v))},link(u){window.open(u,'_blank','noopener')},
  wish(v){mark(v,r=>{r.wish=!r.wish;if(r.wish)r.been=false,r.rate=0})},been(v){mark(v,r=>{r.been=!r.been;if(!r.been)r.rate=0})},rate(v){mark('',r=>{r.rate=r.rate==v?0:+v})},
@@ -626,7 +671,7 @@ const act={none(){},async login(v,b){const er=$('#gate .err');er.textContent='';
  also(v){start({...copyOf(find(v)),wish:true})},edit(v){start(structuredClone(S.recs.find(r=>r.id==v)))},
  del(v,b){twice(b,'한 번 더 누르면 지워져요',()=>tryIt(()=>db.wipe(S.recs.filter(r=>r.id==v)),'지웠어요'))},
  unlink(){keep();draft.link='';form()},paste(){navigator.clipboard?.readText?navigator.clipboard.readText().then(onPaste,()=>onPaste('')):onPaste('')},
- dcat(v){keep();auto=null;v=+v;if(draft.cat==v)v=topOf(v);if(draft.cat!=v){draft.cat=v;draft.sub=v?-1:0}form()},dsub(v){keep();auto=null;v=subId(v);draft.cat=catOfSub(v);draft.sub=draft.sub===v?-1:v;form()},
+ dcat(v){keep();auto=null;v=+v;if(draft.cat==v)v=topOf(v);if(draft.cat!=v){draft.cat=v;draft.sub=v?-1:0}form()},dsub(v){keep();auto=null;v=subId(v);draft.cat=catOfSub(v);draft.sub=draft.sub===v?upOf(v):v;form()},
  dcost(v){keep();const[a,b]=pickCost(costOf(draft),costTop(draft),+v);delete draft.won;delete draft.won2;if(a!=null)draft.won=a;if(b!=null)draft.won2=b;form()},
  dwish(){keep();draft.wish=!draft.wish;if(draft.wish)draft.been=false,draft.rate=0;form()},dbeen(){keep();draft.been=!draft.been;draft.wish=false;if(!draft.been)draft.rate=0;form()},drate(v){keep();draft.rate=draft.rate==v?0:+v;if(draft.rate)draft.been=true,draft.wish=false;form()},
  stadd(n){keep();addSt(n);form()},stdel(i){keep();draft.st.splice(i,1);form()},
@@ -634,7 +679,7 @@ const act={none(){},async login(v,b){const er=$('#gate .err');er.textContent='';
   /* 내가 이미 남긴 곳이면 새로 만들지 않고 그것을 고침 */
   const {tags,...r}=d,had=!r.id&&S.recs.find(x=>x.by==S.me&&(keyOf(x)==keyOf(r)||r.link&&x.link==r.link));if(had)Object.assign(r,{id:had.id,by:had.by,at:had.at});
   saving=true;$('[data-a=save]').disabled=true;const ok=await tryIt(()=>db.put(r),d.id?'고쳤어요':'올렸어요');saving=false;if(!ok){const b=$('[data-a=save]');if(b)b.disabled=false;return}
-  draft=null;setQuery('');setFilter(-1);setMode(false);sel=r.gu;render();const p=places.find(p=>keyOf(p)==keyOf(r));p?detail(p):hide();home()},
+  draft=null;setQuery('');clearFlt();setFilter(-1);setMode(false);sel=r.gu;render();const p=places.find(p=>keyOf(p)==keyOf(r));p?detail(p):hide();home()},
  club(){draft=null;shownKey='';const cnt=id=>S.recs.filter(r=>r.by==id).length,many=S.groups.size>1,
    row=([id,p],g)=>`<li><button class="row" data-a="who" data-v="${esc(id)}"><span>${dot(id)}${esc(p.nick)}${id==S.me?' <small>나</small>':''}</span></button><em>${cnt(id)}곳</em>${S.owner&&id!=S.me?`<button class="txt" data-a="member" data-v="${esc(id)}">관리</button>`:''}</li>`,
    list=G=>`<ul class="ppl">${[...G.people].sort((a,b)=>(b[0]==S.me)-(a[0]==S.me)||a[1].nick.localeCompare(b[1].nick,'ko')).map(x=>row(x)).join('')}</ul>`;
