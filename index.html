@@ -308,7 +308,7 @@ footer{display:none}.ver{font-size:13px;color:var(--soft);text-align:center;marg
 #course .two2>.shr{flex:0 0 52px}.cnt.knd button{border-radius:23px}
 .chip.on:not([style]),.flt .chip.on:not([style]),#sheet .chip.on:not([style]){background:var(--go)!important;color:#fff;border-color:transparent}
 #course .pull{position:sticky;bottom:8px;z-index:2}
-/* ===== 새 디자인(v.1231.13) =====
+/* ===== 새 디자인(v.1231.14) =====
    연회색 바탕 + 흰 카드, 채우는 색은 모닝옐로우(2026 서울색) 위에 검정 글자, 위시만 블룸레드(2027 서울색).
    --fill 채우는 노랑, --go 글자와 아이콘(노랑 글씨는 흰 바탕에서 안 읽혀서 검정), --num 제목 옆 개수.
    글꼴: LINE Seed KR을 줄여 이름을 바꾼 것. (c) LY Corporation, SIL Open Font License 1.1 */
@@ -366,6 +366,45 @@ h1{font-weight:750;font-size:26px}#mode{background:var(--seg);border-radius:14px
 h2 em,.str em,.ngu b{color:var(--num)!important}h3 em,.tabs em,.ppl em,.wl b,.card em{color:var(--soft)!important}.prog span{background:var(--fill)}.pickrow.on .no{background:var(--fill);border-color:var(--fill);color:var(--ink)}
 .err,#gate .err{color:var(--wish)}.ph #mode .on{background:var(--fill);color:var(--ink)}#pages .on svg{color:var(--go)}
 .chip.on[data-a=wish],.chip.on[data-a=dwish]{background:var(--wish)!important;color:#fff!important}.chip.on[data-a=wish] svg,.chip.on[data-a=dwish] svg{color:#fff!important}.keys .off,.keys .off *{color:#87919b!important}
+
+/* 설정: 카드 한 장에 줄을 나란히(v.1231.14) */
+.stg .sub{margin:26px 4px 8px;font-size:14px;font-weight:600}.stg>.sub:first-child{margin-top:10px}.stg .tip{margin:8px 4px 0;line-height:1.5}.stg .err{margin:6px 4px 0}
+.sc{background:var(--paper);border-radius:20px;padding:4px 16px;border:0;margin:0}.sc+.grp,.stg .sc.grp{margin-top:10px;padding:4px 16px}.stg .sub+.grp{margin-top:0}
+.sr{display:flex;align-items:center;gap:10px;width:100%;min-height:54px;font-size:16px;text-align:left;color:var(--ink);padding:0;margin:0}.sc>*+*{border-top:1px solid var(--line)}
+.sr>span,.sr>label,.sr>b{flex:1 1 auto;min-width:0;font-weight:550;font-size:16px;margin:0;color:var(--ink)}.sr>b{font-weight:700}.sr>em{font-style:normal;color:var(--soft);font-size:15px;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.sr>svg{width:17px;height:17px;flex:none;color:#b0b8c1;margin-right:-3px}.sr:disabled{opacity:1}.sr:disabled>span{color:var(--soft)}.sr:disabled>svg{display:none}.sr>div.wrap{padding:9px 0}.sr .wrap .chip:not(.on){background:var(--mist)}
+.sr>input,.ph #sheet .sr>input{flex:1 1 0;min-width:0;height:44px;padding:0;background:none;border:0;border-radius:0;font-size:16px;font-weight:550}.sr>label{flex:none}.sr>label+input{text-align:right}
+.pl1{flex:none;height:44px;display:flex;align-items:center;font-size:14px;font-weight:650;color:var(--ink);position:relative;z-index:0;padding:0 13px;white-space:nowrap}.pl1::before{content:"";position:absolute;z-index:-1;inset:5px 0;border-radius:11px;background:var(--mist)}
+.sr.col1{flex-direction:column;align-items:stretch;gap:6px;padding:15px 0 16px}.stg .sw{grid-template-columns:repeat(5,44px);justify-content:space-between;gap:12px 0;margin:4px;padding:0}
+.sc .ppl{margin:0;padding:0}.sc .ppl li{gap:10px;min-height:54px;border:0}.sc .ppl li+li{border-top:1px solid var(--line)}.sc .ppl .row{min-height:54px;padding:0}.sc .ppl .row span{font-size:16px;font-weight:550}.sc .ppl em{font-size:15px}.stg>.wide{margin-top:26px}
+.slots i{font-style:normal;font-size:25px;line-height:1.2;letter-spacing:0}.slots[style*="--n:4"] button{font-size:14px}.slots[style*="--n:5"] button{font-size:clamp(11.5px,3.6vw,14px)}
+.sc .ppl li+li{border-top:1px solid var(--line)!important}.cnt.knd.pick button{font-size:clamp(12px,3.9vw,15px);padding:0 4px}
+/* 지우는 줄은 빨간 글씨, 화살표 없이 */
+.sr:is([data-a=wipego],[data-a=gdrop],[data-a=kick],[data-a=leave],[data-a=baseoff]):not(:disabled),.sr:is([data-a=wipego],[data-a=gdrop],[data-a=kick],[data-a=leave],[data-a=baseoff]):not(:disabled)>span{color:#d22431}.sr:is([data-a=wipego],[data-a=gdrop],[data-a=kick],[data-a=leave],[data-a=baseoff])>svg{display:none}.sr.armed{font-weight:700}
+/* 그룹 순서 옮기기 */
+#gl .sr{position:relative;background:var(--paper);user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;gap:6px}#gl .gh{flex:none;width:36px;height:52px;margin-left:-10px;display:grid;place-items:center;touch-action:none;cursor:grab;color:#b0b8c1}#gl .gh svg{width:19px;height:19px}#gl .gn1{flex:1;min-width:0;min-height:52px;text-align:left;font-size:16px;font-weight:550;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}#gl em{margin-right:4px}
+#gl .lift{z-index:2;border-color:transparent;border-radius:14px;box-shadow:0 6px 22px #191f2833;margin:0 -10px;padding:0 10px;width:calc(100% + 20px)}#gl .lift+.sr{border-color:transparent}
+/* 뽑기 그림(v.1231.15) */
+#show{position:fixed;inset:0;z-index:70;background:var(--mist);display:grid;place-content:center;justify-items:center;overflow:hidden;cursor:pointer;touch-action:none;user-select:none;-webkit-user-select:none}#show .st{margin:0 0 26px;font-size:21px;font-weight:700;color:var(--ink)}#show i,#show u,#show s{font-style:normal;text-decoration:none}
+.stage{position:relative;width:300px;height:470px;transform:scale(var(--k));transform-origin:50% 0;margin-bottom:calc(470px*(var(--k) - 1))}
+.mc{position:absolute;left:30px;top:0;width:240px;height:236px;z-index:9;border-radius:34px 34px 14px 14px;background:linear-gradient(100deg,#ffc04a,#fea51a 45%,#f39200);box-shadow:inset 0 3px 0 #ffd98c,inset 0 -8px 14px #c9730033}
+.mk{display:flex;align-items:center;gap:6px;height:46px;padding:4px 22px 0}.mk b{flex:1;font-size:18px;font-weight:700;color:var(--ink)}.mk i{width:9px;height:9px;border-radius:5px;background:#ffffff66}
+.scr{height:104px;margin:0 18px;border-radius:20px;background:#fff;overflow:hidden;box-shadow:inset 0 3px 8px #7a480026,0 1px 0 #ffd98c}.reel i{display:grid;place-items:center;height:104px;overflow:hidden;font-size:62px;line-height:1;letter-spacing:0}
+.pn{display:flex;align-items:center;gap:9px;padding:15px 24px 0}.pn u{width:44px;height:12px;border-radius:6px;background:#d97f0055}.pn u+u{width:26px}.pn s{margin-left:auto;width:44px;height:44px;border-radius:22px;background:linear-gradient(#ff5a66,#ef3340);box-shadow:0 5px 0 #b91f2b,0 9px 14px #7a480033,inset 0 2px 0 #ffffff59}
+.ch{position:absolute;left:30px;top:222px;width:240px;height:58px;z-index:1;border-radius:0 0 30px 30px;background:linear-gradient(#5b3a08,#7a4e0c 45%,#ec8d00 46%,#e08300);box-shadow:0 14px 26px #7a480026}
+.sh1{position:absolute;left:52px;top:414px;width:196px;height:22px;border-radius:50%;background:#191f2812;filter:blur(7px);z-index:0}
+.tk1{position:absolute;left:66px;top:0;width:168px;height:84px;border-radius:12px;background:#fff;box-shadow:0 3px 12px #191f2824;display:flex;align-items:center;gap:12px;overflow:hidden;color:var(--ink)}.tk1>b{flex:none;width:46px;align-self:stretch;display:grid;place-items:center;background:var(--fill);font-size:22px;font-weight:700;border-right:3px dotted #fff}.tk1>span{font-size:34px;letter-spacing:0;line-height:1}.tk1>small{font-size:16px;font-weight:700;color:var(--soft)}
+.sg.em button{font-size:24px!important;letter-spacing:0;line-height:1}
+.tk1 .in1{position:absolute;left:0;top:0;margin:0;opacity:0;box-shadow:none;animation:none;text-align:left}
+/* 가챠 기계 */
+.gm{position:absolute;inset:0 0 auto;height:400px;z-index:9}.dm{position:absolute;left:40px;top:0;width:220px;height:212px;border-radius:110px 110px 20px 20px;background:linear-gradient(120deg,#ffffffd9,#e9eef2b3);box-shadow:inset 0 0 0 4px #fff,inset 0 -12px 22px #191f2814,0 8px 22px #191f2814;overflow:hidden}.dm>s{position:absolute;left:30px;top:26px;width:22px;height:76px;border-radius:14px;background:#ffffffb3;rotate:24deg}
+.cw{position:absolute}.cp{position:relative;width:60px;height:60px;--c:var(--fill)}.cw .cp{width:50px;height:50px}.cp i{position:absolute;left:0;width:100%;height:50%}.cp .ct{top:0;border-radius:99px 99px 4px 4px;background:radial-gradient(circle at 32% 45%,#ffffffa6 0 9%,#fff0 26%),var(--c);box-shadow:inset 0 -3px 0 #0000001a}.cp .cb{bottom:0;border-radius:4px 4px 99px 99px;background:linear-gradient(#ffffff80,#e9eff399);box-shadow:inset 0 -4px 8px #191f281f,inset 0 0 0 1.5px #dfe5ea}.cp .pp{left:32%;top:26%;width:36%;height:52%;border-radius:4px;background:repeating-linear-gradient(#fff 0 4px,#fe9c00 4px 5.5px);box-shadow:0 1px 3px #0003}
+.gb{position:absolute;left:30px;top:196px;width:240px;height:204px;border-radius:22px 22px 32px 32px;background:linear-gradient(100deg,#ffc04a,#fea51a 45%,#f39200);box-shadow:inset 0 3px 0 #ffd98c,inset 0 -8px 14px #c9730033,0 14px 26px #7a480026}.gb>b{position:absolute;left:0;right:0;top:7px;text-align:center;font-size:14px;font-weight:700;color:var(--ink)}
+.dial{position:absolute;left:74px;top:36px;width:92px;height:92px;border-radius:50%;display:grid;place-items:center;background:#fff;box-shadow:0 4px 10px #7a480033;cursor:grab;touch-action:none}.kn{position:relative;width:74px;height:74px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#ff7680,#ef3340 60%,#d32533)}.kn u{position:absolute;left:4px;right:4px;top:26px;height:22px;border-radius:11px;background:linear-gradient(#fff,#e8ecef);box-shadow:0 3px 6px #0003}
+.tn{position:absolute;left:50px;top:12px;width:140px;height:140px;fill:none;stroke:#fff;stroke-width:6;stroke-linecap:round;stroke-linejoin:round;pointer-events:none}
+.ho{position:absolute;left:78px;top:138px;width:84px;height:56px;border-radius:16px;background:linear-gradient(#4a2f06,#7a4e0c);overflow:hidden;box-shadow:inset 0 4px 8px #0006,0 2px 0 #ffd98c}.c0{position:absolute;left:12px;top:0;transform:translateY(-64px)}.c1{position:absolute;left:4px;top:0;opacity:0;z-index:12}.gshow .sh1{opacity:0;top:458px;left:92px;width:112px;height:16px}
+.pg{position:absolute;left:0;top:0;width:190px;height:44px;background:#fff;box-shadow:0 6px 12px #191f2814;display:flex;align-items:center;gap:12px;overflow:hidden;opacity:0;transform-origin:50% 0;color:var(--ink)}.pg>span{margin-left:22px;font-size:24px;letter-spacing:0;line-height:1}.pg>small{font-size:16px;font-weight:700}.pg>u{position:absolute;left:12px;right:12px;top:0;border-top:2px dashed #ffd28a}.pg .in1{position:absolute;left:0;top:0;margin:0;opacity:0;box-shadow:none;animation:none;text-align:left}
+.tn path{fill:none!important}
 </style>
 <script>/* 카톡 안에서 열면 기록이 따로 남으므로 기본 브라우저로 넘김 */
 if(/KAKAOTALK/i.test(navigator.userAgent))location.href='kakaotalk://web/openExternal?url='+encodeURIComponent(location.href)</script></head><body>
@@ -379,7 +418,7 @@ if(/KAKAOTALK/i.test(navigator.userAgent))location.href='kakaotalk://web/openExt
 <div id="dock"><section id="list" hidden></section>
 <button id="gv" data-a="view" data-v="" hidden></button>
 <div id="bar"><button id="fit" data-a="fit" hidden>서울 전체</button><div id="find"><svg class="i" viewBox="0 0 24 24"><path d="M10.500 4a6.500 6.500 0 1 0 0 13 6.500 6.500 0 0 0 0-13zM15.500 15.500L20 20"/></svg><input id="q" type="text" enterkeyhint="search" autocomplete="off" placeholder="장소, 동네, 역, 닉네임 검색" aria-label="검색"><button id="clear" class="x" data-a="clear" aria-label="지우기" hidden>×</button></div><button id="add" data-a="add"><b>+</b> 추천</button></div>
-<footer>v.1231.13 · 경계 통계청 · 도서관 서울도서관 · 역 위치 © OpenStreetMap contributors · 색 2026 서울색 모닝옐로우 · 글꼴 LINE Seed<span id="sample" hidden> · 둘러보기용 예시 화면</span></footer></div>
+<footer>v.1231.15 · 경계 통계청 · 도서관 서울도서관 · 역 위치 © OpenStreetMap contributors · 색 2026 서울색 모닝옐로우 · 글꼴 LINE Seed<span id="sample" hidden> · 둘러보기용 예시 화면</span></footer></div>
 <main id="course" hidden></main>
 <nav id="pages" aria-label="화면"><button class="on" data-a="page" data-v="0" aria-pressed="true"><svg class="i" viewBox="0 0 24 24"><path d="M9 4L3 6.500v13.500l6-2.500 6 2.500 6-2.500V4l-6 2.500zM9 4v13.500M15 6.500V20"/></svg>지도</button><button data-a="page" data-v="1" aria-pressed="false"><svg class="i" viewBox="0 0 24 24"><path d="M7 3v18M4 3v5a3 3 0 0 0 6 0V3M17 12v9M17 3c-1.800 0-3 2.200-3 4.700S15.200 12 17 12s3-1.800 3-4.300S18.800 3 17 3z"/></svg>뭐 먹지</button><button data-a="page" data-v="4" aria-pressed="false"><svg class="i" viewBox="0 0 24 24"><path d="M6 17a2 2 0 1 0 .1 0zM18 3a2 2 0 1 0 .1 0zM8 19h7a3.500 3.500 0 0 0 0-7H9a3.500 3.500 0 0 1 0-7h7"/></svg>뭐 하지</button><button data-a="page" data-v="2" aria-pressed="false"><svg class="i" viewBox="0 0 24 24"><path d="M12 20C5 15 3 12 3 8.500a4.500 4.500 0 0 1 9-1 4.500 4.500 0 0 1 9 1C21 12 19 15 12 20z"/></svg>취향</button><button data-a="page" data-v="3" aria-pressed="false"><svg class="i" viewBox="0 0 24 24"><path d="M10.13 5.25L10.41 2.74L13.59 2.74L13.87 5.25L15.45 5.91L17.43 4.32L19.68 6.57L18.09 8.55L18.75 10.13L21.26 10.41L21.26 13.59L18.75 13.87L18.09 15.45L19.68 17.43L17.43 19.68L15.45 18.09L13.87 18.75L13.59 21.26L10.41 21.26L10.13 18.75L8.55 18.09L6.57 19.68L4.32 17.43L5.91 15.45L5.25 13.87L2.74 13.59L2.74 10.41L5.25 10.13L5.91 8.55L4.32 6.57L6.57 4.32L8.55 5.91zM12 8.8a3.2 3.2 0 1 0 0 6.4 3.2 3.2 0 0 0 0-6.4z"/></svg>설정</button></nav>
 <div id="toast" role="status" hidden></div>
@@ -747,7 +786,10 @@ const S={me:'',mail:'',owner:false,mine:null,groups:new Map,view:'',people:new M
 /* 사람마다 고르는 색 10가지 */
 const COLORS=[['빨강','#cc3d33'],['주황','#c4620a'],['겨자','#957000'],['연두','#5c851c'],['초록','#1c8054'],['하늘','#177fae'],['파랑','#2f5fc4'],['보라','#7d4cc2'],['분홍','#c9428a'],['갈색','#7b5238']];
 const profile=d=>({nick:String(d?.nick||'').slice(0,12),color:Number.isInteger(d?.color)&&COLORS[d.color]?d.color:0});
-function mix(){if(!S.groups.has(S.view))S.view='';const gs=S.view?[S.groups.get(S.view)]:[...S.groups.values()],m=new Map;S.people=new Map;for(const g of gs){for(const[i,p]of g.people)S.people.set(i,p);for(const r of g.recs){const x=r.pick&&!g.people.has(r.pick)?{...r,pick:''}:r;if(!m.has(r.id)||x.pick)m.set(r.id,x)}}S.recs=[...m.values()]}
+/* 그룹 순서: 이 기기에서 옮긴 대로. 새 그룹은 맨 뒤 */
+const orderOf=()=>{try{const l=JSON.parse(localStorage.gord||'[]');return Array.isArray(l)?l:[]}catch(e){return[]}},keepOrder=l=>{try{localStorage.gord=JSON.stringify(l)}catch(e){}mix()};
+function sortGroups(){const o=orderOf(),at=k=>{const i=o.indexOf(k);return i<0?99:i},l=[...S.groups].sort((a,b)=>at(a[0])-at(b[0]));if([...S.groups.keys()].some((k,i)=>k!=l[i][0])){S.groups.clear();for(const[k,g]of l)S.groups.set(k,g)}}
+function mix(){sortGroups();if(!S.groups.has(S.view))S.view='';const gs=S.view?[S.groups.get(S.view)]:[...S.groups.values()],m=new Map;S.people=new Map;for(const g of gs){for(const[i,p]of g.people)S.people.set(i,p);for(const r of g.recs){const x=r.pick&&!g.people.has(r.pick)?{...r,pick:''}:r;if(!m.has(r.id)||x.pick)m.set(r.id,x)}}S.recs=[...m.values()]}
 const groupsOf=id=>[...S.groups].filter(([,g])=>g.people.has(id)).map(([k])=>k);
 /* 한꺼번에 보내면 규칙 검사 한도에 걸릴 수 있어 20개씩 따로 보냄 */
 const each=async(l,f)=>{for(let i=0;i<l.length;i+=20)await Promise.all(l.slice(i,i+20).map(f))};
@@ -977,6 +1019,8 @@ function bringUI(){const{add,fill}=toBring(),m=add.filter(r=>r.text).length,n=ad
  $('#fb').innerHTML=(n?`<p class="tip">${[add.length&&`새로 올릴 곳 ${add.length}곳 (메모 ${m}개)`,c('text')&&`이미 올린 곳에 메모 채우기 ${c('text')}개`,c('adr')&&`주소 채우기 ${c('adr')}개`].filter(Boolean).join(' · ')}</p>`:'')+`<button class="big" data-a="bringgo"${n?'':' disabled'}>${n?'올리기':bring.t?'새로 올릴 것이 없어요':'글을 붙여넣어 주세요'}</button>`}
 
 /* 친구와 설정 */
+/* 설정 화면 조각: 묶음, 화살표 줄, 작은 단추, 돌아가기 */
+const sec=(t,h,tip='')=>`<p class="sub">${t}</p><div class="sc">${h}</div>${tip?`<p class="tip">${tip}</p>`:''}`,link=(a,t,n='',v='',off=false)=>`<button class="sr" data-a="${a}" data-v="${esc(v)}"${off?' disabled':''}><span>${t}</span>${n?`<em>${n}</em>`:''}${svg('M9 5l7 7-7 7')}</button>`,pill=(a,v,t)=>`<button class="pl1" data-a="${a}" data-v="${esc(v)}">${t}</button>`,back='<button class="wide" data-a="club">설정으로 돌아가기</button>';
 const swatches=(on,a,self=S.me)=>{const used=new Set([...S.people].filter(([i])=>i!=self).map(([,p])=>p.color));return`<div class="sw" role="group" aria-label="색 고르기">${COLORS.map(([n,c],i)=>`<button type="button" data-a="${a}" data-v="${i}" style="--d:${c}" class="${on===i?'on':''}${used.has(i)?' used':''}" aria-label="${n}" aria-pressed="${on===i}">${on===i?svg(CHECK):''}</button>`).join('')}</div>`};
 let gcolor=0,moving=null;const moveUI=()=>{$('#mg').innerHTML=[...S.groups].map(([k,G])=>opt(moving.to.has(k),'mtog',k,esc(G.name))).join('');const now=groupsOf(moving.id);$('[data-a=mgo]').disabled=!moving.to.size||moving.to.size==now.length&&now.every(g=>moving.to.has(g))};
 const here_=()=>location.origin+location.pathname,send=async(t,ok)=>{if(navigator.share)try{return await navigator.share({text:t})}catch(e){if(e.name=='AbortError')return}try{await navigator.clipboard.writeText(t);toast(ok)}catch(e){toast('복사하지 못했어요')}};
@@ -1018,39 +1062,39 @@ const act={none(){},views(){document.body.classList.toggle('vws')},lbig(){docume
  picks(){draft=null;shownKey='';pkQ='';pickUI();$('#sheet').scrollTop=0},pkwho(i){pkWho=i;pickUI()},async pkset(id){const r=S.recs.find(r=>r.id==id);await setPick(id,r.pick==pkWho?'':pkWho);const l=$('.pkl');if(l)l.innerHTML=pkRows()},
  pickof(id){const r=S.recs.find(r=>r.id==id);sheet(top_('누구 픽인가요?')+`<p class="tip">${esc(r.name)}</p><div class="wrap people">${[...S.people].map(([i,p])=>`<button class="chip t" data-a="pickto" data-v="${esc(id+' '+i)}" aria-pressed="${pickBy(r)==i}" style="${pickBy(r)==i?`--p:${colorOf(i)};color:#fff`:'--p:#fff'}">${pickBy(r)==i?'':dot(i)}${esc(p.nick)}${i==S.me?' (나)':''}</button>`).join('')}</div><p class="tip">친구를 고르면 ‘친구픽 · ${esc(nickOf(S.me))} 등록’으로 보여요. 별점과 다녀온 표시는 내 것으로 남아요.</p>`)},
  async pickto(v){const[id,u]=v.split(' ');await setPick(id,u==S.me?'':u);const p=places.find(p=>p.recs.some(r=>r.id==id));if(p)detail(p)},unpick(id,b){twice(b,'한 번 더 누르면 빠져요',()=>tryIt(()=>db.unpick(S.recs.find(r=>r.id==id)),'내 픽에서 뺐어요'))},
- club(){enterSet();draft=null;shownKey='';const cnt=id=>S.recs.filter(r=>pickBy(r)==id).length,many=S.groups.size>1,
-   row=([id,p],g)=>`<li><button class="row" data-a="who" data-v="${esc(id)}"><span>${dot(id)}${esc(p.nick)}${id==S.me?' <small>나</small>':''}</span></button><em>${cnt(id)}곳</em>${S.owner&&id!=S.me?`<button class="txt" data-a="member" data-v="${esc(id)}">관리</button>`:''}</li>`,
-   list=G=>`<ul class="ppl">${[...G.people].sort((a,b)=>(b[0]==S.me)-(a[0]==S.me)||a[1].nick.localeCompare(b[1].nick,'ko')).map(x=>row(x)).join('')}</ul>`;
-  sheet(top_('설정')+`<div id="club">${many?`<p class="sub">지도에서 볼 그룹</p><div class="wrap">${opt(!S.view,'view','','모두')}${[...S.groups].map(([k,G])=>opt(S.view==k,'view',k,esc(G.name))).join('')}</div>`:''}
-  ${[...S.groups].map(([k,G])=>`<section class="grp"><h3>${esc(G.name)} <em>${G.people.size}명</em></h3>${list(G)}${S.owner?`<button class="wide" data-a="invite" data-v="${k}">‘${esc(G.name)}’ 초대 링크 보내기</button><button class="txt" data-a="group" data-v="${k}">그룹 관리</button>`:''}</section>`).join('')}</div>
-  <p class="tip">닉네임을 누르면 그 친구가 고른 곳만 보여요.</p>
-  ${S.owner?`<p class="sub">새 그룹</p>${S.groups.size<8?'<div class="linkbox"><input id="fgn" maxlength="14" aria-label="새 그룹 이름" placeholder="예: 회사 친구"><button class="chip t" data-a="gnew">만들기</button></div>':''}<p class="tip">다른 그룹 사람과 그 사람이 고른 곳은 서로 볼 수 없어요. 내가 올린 곳은 내가 든 그룹 모두에게 보이고, 그룹 이름은 그 그룹 사람에게만 보여요.</p>`:''}
-  ${S.owner&&S.people.size>1?`<p class="sub">대신 등록한 가게</p><button class="wide" data-a="picks">누구 픽인지 정하기</button><p class="tip">친구가 추천한 가게를 내가 올렸다면 그 친구 픽으로 바꿀 수 있어요.</p>`:''}
-  <p class="sub">내 닉네임</p><div class="linkbox"><input id="fk" maxlength="12" aria-label="내 닉네임" value="${esc(nickOf(S.me))}"><button class="chip t" data-a="nick">바꾸기</button></div>
-  <p class="sub">내 색</p>${swatches(S.mine.color,'color')}<p class="tip">구를 눌렀을 때 뜨는 개수와 내 닉네임 앞에 이 색이 보여요. 점이 있는 색은 다른 친구가 쓰고 있어요.</p>
-  ${S.owner?`<p class="sub">기본 장소</p><p class="tip">${S.base.length?S.base.length+'곳이 들어 있어요.':'산, 공원, 박물관, 도서관 파일을 올리면 모두에게 보여요.'}</p><button class="wide" data-a="basefile">${S.base.length?'파일 다시 올리기':'기본 장소 파일 올리기'}</button>${S.base.length?'<button class="txt" data-a="baseoff">기본 장소 모두 빼기</button>':''}`:''}
-  ${S.owner?`<p class="sub">상세지도 (네이버 지도)</p>${S.nkey?`<p class="tip">Key ID를 넣었어요 (끝 ${esc(S.nkey.slice(-3))}). 친구들도 상세지도를 볼 수 있어요.</p><button class="txt" data-a="nkdel">Key ID 지우기</button>`:`<div class="linkbox"><input id="nk" maxlength="60" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="Key ID" aria-label="네이버 Key ID"><button class="chip t" data-a="nksave">저장</button></div><p class="tip">네이버 클라우드의 [인증 정보]에서 Client ID만 복사하세요. Secret은 넣지 마세요. Web 서비스 URL에는 ${esc(location.origin)} 을 넣어 주세요.</p>`}<p class="err errk" role="alert"></p>`:''}
-  ${gaps().length?`<p class="sub">빈칸 채우기</p><button class="wide" data-a="fix">예산·분류 빠진 곳 보기 (${gaps().length}곳)</button>`:''}
-  <p class="sub">앱에서 가져오기</p><button class="wide" data-a="bring">담아 둔 곳 한꺼번에 올리기</button>
-  <p class="sub">초기화</p><button class="wide" data-a="wipe">올린 것 지우기</button>
-  <p class="sub">내 구글 계정</p>${S.mail?`<p class="tip">${esc(S.mail)} · 친구들에게는 닉네임만 보여요.</p>`:''}<button class="txt" data-a="logout">로그아웃</button><p class="ver">${$('footer').innerHTML}</p>
-  ${S.owner?'':`<p class="acts"><button class="txt" data-a="leave">내가 올린 것을 모두 지우고 나가기</button></p>`}`)},
+ /* 설정: 흰 카드 안에 같은 높이의 줄. 다른 화면으로 가는 줄은 화살표, 그 자리에서 하는 일은 오른쪽 작은 단추 */
+ club(){enterSet();draft=null;shownKey='';const cnt=id=>S.recs.filter(r=>pickBy(r)==id).length,many=S.groups.size>1,gap=gaps().length,
+   row=([id,p])=>`<li><button class="row" data-a="who" data-v="${esc(id)}"><span>${dot(id)}${esc(p.nick)}${id==S.me?' <small>나</small>':''}</span></button><em>${cnt(id)}곳</em>${S.owner&&id!=S.me?pill('member',id,'관리'):''}</li>`,
+   list=G=>`<ul class="ppl">${[...G.people].sort((a,b)=>(b[0]==S.me)-(a[0]==S.me)||a[1].nick.localeCompare(b[1].nick,'ko')).map(row).join('')}</ul>`;
+  sheet(top_('설정')+`<div id="club" class="stg">
+  ${sec('프로필',`<div class="sr"><span>구글 계정</span><em>${S.mail?esc(S.mail):'로그인됨'}</em>${pill('logout','','로그아웃')}</div>
+   <div class="sr"><label for="fk">닉네임</label><input id="fk" maxlength="12" value="${esc(nickOf(S.me))}">${pill('nick','','바꾸기')}</div>
+   <div class="sr col1"><span>내 색</span>${swatches(S.mine.color,'color')}</div>`,'친구들에게는 닉네임과 색만 보여요. 점이 있는 색은 다른 친구가 쓰고 있어요.')}
+  ${many?sec('지도에서 볼 그룹',`<div class="sr"><div class="wrap">${opt(!S.view,'view','','모두')}${[...S.groups].map(([k,G])=>opt(S.view==k,'view',k,esc(G.name))).join('')}</div></div>`):'<p class="sub">그룹</p>'}
+  ${many&&!S.view?`<div class="sc grp" id="gl">${[...S.groups].map(([k,G])=>`<div class="sr" data-g="${k}"><button class="gh" aria-label="${esc(G.name)} 순서 옮기기. 위아래 화살표 키도 돼요">${svg('M5 9h14M5 15h14')}</button><button class="gn1" data-a="view" data-v="${k}">${esc(G.name)}</button><em>${G.people.size}명</em>${S.owner?pill('group',k,'관리'):''}</div>`).join('')}</div><p class="tip">그룹을 꾹 누르고 위아래로 옮기면 순서가 바뀌어요.</p>`
+   :[...S.groups].filter(([k])=>!many||k==S.view).map(([k,G])=>`<div class="sc grp"><div class="sr hd1"><b>${esc(G.name)}</b><em>${G.people.size}명</em>${S.owner?pill('group',k,'관리'):''}</div>${list(G)}${S.owner?link('invite','초대 링크 보내기','',k):''}</div>`).join('')+'<p class="tip">닉네임을 누르면 그 친구가 고른 곳만 지도에 보여요.</p>'}
+  ${S.owner?sec('새 그룹 만들기',S.groups.size<8?`<div class="sr"><input id="fgn" maxlength="14" aria-label="새 그룹 이름" placeholder="예: 회사 친구">${pill('gnew','','만들기')}</div>`:'<div class="sr"><span>그룹은 8개까지 만들 수 있어요</span></div>','그룹끼리는 서로 볼 수 없어요. 내가 올린 곳만 내가 든 그룹 모두에게 보여요.'):''}
+  ${sec('장소',(S.owner?link('bases','기본 장소 추가하기',S.base.length?S.base.length+'곳':''):'')+link('bring','담아 둔 곳 한꺼번에 올리기')+link('fix','분류·예산 빠진 곳 보기',gap?gap+'곳':'없어요','',!gap)+(S.owner&&S.people.size>1?link('picks','누구 픽인지 정하기'):'')+link('wipe','초기화'))}
+  ${S.owner?sec('상세지도',S.nkey?`<div class="sr"><span>네이버 Key ID</span><em>···${esc(S.nkey.slice(-3))}</em>${pill('nkdel','','지우기')}</div>`:`<div class="sr"><input id="nk" maxlength="60" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="네이버 Key ID" aria-label="네이버 Key ID">${pill('nksave','','저장')}</div>`,S.nkey?'친구들도 상세지도를 볼 수 있어요.':`네이버 클라우드의 [인증 정보]에서 Client ID만 복사하세요. Secret은 넣지 마세요. Web 서비스 URL에는 ${esc(location.origin)} 을 넣어 주세요.`)+'<p class="err errk" role="alert"></p>':sec('나가기',link('leave','내가 올린 것 모두 지우고 나가기'))}
+  <p class="ver">${$('footer').innerHTML}</p></div>`)},
+ /* 기본 장소 파일: 올리기와 모두 빼기 */
+ bases(){shownKey='';sheet(top_('기본 장소')+`<div class="stg" id="bss">${sec('산, 공원, 박물관, 도서관',`<div class="sr"><span>들어 있는 곳</span><em>${S.base.length}곳</em></div>${link('basefile',S.base.length?'파일 다시 올리기':'파일 올리기')}${S.base.length?link('baseoff','기본 장소 모두 빼기'):''}`,'올리면 모두에게 보여요. 파일을 다시 올리면 전에 올린 기본 장소를 바꿔요.')}${back}</div>`)},
  async nksave(){const k=$('#nk').value.trim();if(!okKey(k))return $('.errk').textContent='Key ID를 다시 확인해 주세요. 영어와 숫자로만 되어 있어요.';$('#nk').blur();try{await db.nkey(k);toast('저장했어요. 위에서 상세지도를 눌러 보세요.');act.club()}catch(e){console.warn(e);const x=$('.errk');if(x)x.textContent=e.code=='permission-denied'?'Firebase의 규칙을 새 파일로 바꾼 뒤 다시 눌러 주세요.':FAIL}},
  nkdel(v,b){twice(b,'한 번 더 누르면 지워요',async()=>{setNv(false);if(await tryIt(()=>db.nkey(''),'지웠어요'))act.club()})},
  view(v){S.view=v;mix();const c=!!$('#club')&&open();changed();if(!c)home()},
  async gnew(){const n=$('#fgn').value.trim();if(!n)return $('#fgn').focus();if([...S.groups.values()].some(g=>norm(g.name)==norm(n)))return toast('같은 이름의 그룹이 있어요');if(await tryIt(()=>db.newGroup(n),`‘${esc(n)}’ 그룹을 만들었어요`)&&$('#club'))act.club()},
  /* 그룹 하나 관리 */
  group(k){const G=S.groups.get(k),only=[...G.people.keys()].filter(i=>i!=S.me&&groupsOf(i).length<2).length;shownKey='';
-  sheet(top_('그룹 관리')+`<label for="fgr">그룹 이름</label><div class="linkbox"><input id="fgr" maxlength="14" value="${esc(G.name)}"><button class="chip t" data-a="gname" data-v="${k}">바꾸기</button></div>
-  <p class="sub">초대 링크</p><button class="big" style="margin-top:0" data-a="invite" data-v="${k}">초대 링크 보내기</button><p class="tip">링크를 가진 사람은 누구나 이 그룹에 들어올 수 있어요. 새 링크로 바꾸면 전에 보낸 링크로는 들어올 수 없어요.</p><button class="txt" data-a="renew" data-v="${k}">새 링크로 바꾸기</button>
-  ${S.groups.size>1?`<p class="sub">그룹 없애기</p><button class="wide" data-a="gdrop" data-v="${k}">‘${esc(G.name)}’ 없애기</button><p class="tip">${only?`이 그룹에만 있는 친구 ${only}명은 더 볼 수 없고, 그 친구들이 올린 것도 지워져요. `:''}되돌릴 수 없어요.</p>`:''}<p class="acts"><button class="txt" data-a="club">돌아가기</button></p>`)},
+  sheet(top_('그룹 관리')+`<div class="stg">${sec('그룹 이름',`<div class="sr"><input id="fgr" maxlength="14" aria-label="그룹 이름" value="${esc(G.name)}">${pill('gname',k,'바꾸기')}</div>`)}
+  ${sec('초대 링크',link('invite','초대 링크 보내기','',k)+link('renew','새 링크로 바꾸기','',k),'링크를 가진 사람은 누구나 이 그룹에 들어올 수 있어요. 새 링크로 바꾸면 전에 보낸 링크로는 들어올 수 없어요.')}
+  ${S.groups.size>1?sec('그룹 없애기',link('gdrop',`‘${esc(G.name)}’ 없애기`,'',k),`${only?`이 그룹에만 있는 친구 ${only}명은 더 볼 수 없고, 그 친구들이 올린 것도 지워져요. `:''}되돌릴 수 없어요.`):''}${back}</div>`)},
  async gname(k){const n=$('#fgr').value.trim();if(n&&await tryIt(()=>db.rename(k,n),'이름을 바꿨어요'))act.club()},
  gdrop(k,b){twice(b,'한 번 더 누르면 없어져요',async()=>{b.disabled=true;if(await tryIt(()=>db.dropGroup(k),'그룹을 없앴어요'))act.club();else b.disabled=false})},
  /* 친구 한 명 관리: 그룹 옮기기와 내보내기 */
  member(id){const at=new Set(groupsOf(id));if(!at.size)return act.club();moving={id,to:at};shownKey='';
-  sheet(top_(esc(nickOf(id)))+(S.groups.size>1?`<p class="sub">들어 있는 그룹</p><div class="wrap" id="mg"></div><p class="tip">그룹에서 빼면 그 그룹 사람들은 이 친구와 이 친구가 고른 곳을 볼 수 없고, 그 그룹의 초대 링크도 바뀌어요.</p><button class="big" data-a="mgo">그룹 바꾸기</button>`:'<p class="tip">그룹을 하나 더 만들면 이 친구를 옮길 수 있어요.</p>')
-  +`<p class="sub">색</p><div id="mc">${swatches(S.people.get(id)?.color,'mcolor',id)}</div><p class="tip">점이 있는 색은 다른 친구가 쓰고 있어요. ${esc(nickOf(id))}도 나중에 직접 바꿀 수 있어요.</p>`
-  +`<p class="sub">내보내기</p><button class="wide" data-a="kick" data-v="${esc(id)}">${esc(nickOf(id))} 내보내기</button><p class="tip">더 볼 수 없게 되고 초대 링크도 바뀌어요. 올린 곳은 ‘나간 친구픽’으로 남아요.</p><p class="acts"><button class="txt" data-a="club">돌아가기</button></p>`);if($('#mg'))moveUI()},
+  sheet(top_(esc(nickOf(id)))+`<div class="stg">${S.groups.size>1?sec('들어 있는 그룹','<div class="sr"><div class="wrap" id="mg"></div></div>'+link('mgo','고른 대로 그룹 바꾸기'),'그룹에서 빼면 그 그룹 사람들은 이 친구와 이 친구가 고른 곳을 볼 수 없고, 그 그룹의 초대 링크도 바뀌어요.'):'<p class="tip">그룹을 하나 더 만들면 이 친구를 옮길 수 있어요.</p>'}
+  ${sec('색',`<div class="sr col1"><div id="mc">${swatches(S.people.get(id)?.color,'mcolor',id)}</div></div>`,`점이 있는 색은 다른 친구가 쓰고 있어요. ${esc(nickOf(id))}도 나중에 직접 바꿀 수 있어요.`)}
+  ${sec('내보내기',link('kick',esc(nickOf(id))+' 내보내기','',id),'더 볼 수 없게 되고 초대 링크도 바뀌어요. 올린 곳은 ‘나간 친구픽’으로 남아요.')}${back}</div>`);if($('#mg'))moveUI()},
  async mcolor(v){const id=moving.id;if(await tryIt(()=>db.paint(id,+v),`${esc(nickOf(id))} 색을 바꿨어요: ${COLORS[v][0]}`)&&$('#mc'))$('#mc').innerHTML=swatches(+v,'mcolor',id)},
  mtog(k){moving.to.has(k)?moving.to.delete(k):moving.to.add(k);moveUI()},
  async mgo(v,b){b.disabled=true;if(await tryIt(()=>db.move(moving.id,[...moving.to]),'그룹을 바꿨어요'))act.club();else b.disabled=false},
@@ -1064,15 +1108,15 @@ const act={none(){},views(){document.body.classList.toggle('vws')},lbig(){docume
  async more(v,b){b.disabled=true;try{await db.more();enter()}catch(e){console.warn(e);b.disabled=false;$('#gate .err').textContent=FAIL}},skip(){enter()},
  logout(){tryIt(async()=>{await db.logout();if(FIREBASE)gate('login')})},
  leave(v,b){twice(b,'한 번 더 누르면 모두 지우고 나가요',async()=>{if(await tryIt(()=>db.leave()))gate('out')})},
- basefile(){const i=document.createElement('input');i.type='file';i.accept='.json,application/json';i.onchange=async()=>{let l=[];try{l=cleanBase(JSON.parse(await i.files[0].text()).places)}catch(e){}if(!l.length)return toast('기본 장소 파일이 아니에요');if(await tryIt(()=>db.base(l),l.length+'곳을 올렸어요')&&$('#club'))act.club()};i.click()},
- baseoff(v,b){twice(b,'한 번 더 누르면 빠져요',()=>tryIt(()=>db.base([]),'기본 장소를 뺐어요'))},
+ basefile(){const i=document.createElement('input');i.type='file';i.accept='.json,application/json';i.onchange=async()=>{let l=[];try{l=cleanBase(JSON.parse(await i.files[0].text()).places)}catch(e){}if(!l.length)return toast('기본 장소 파일이 아니에요');if(await tryIt(()=>db.base(l),l.length+'곳을 올렸어요')&&$('#bss'))act.bases()};i.click()},
+ baseoff(v,b){twice(b,'한 번 더 누르면 빠져요',async()=>{if(await tryIt(()=>db.base([]),'기본 장소를 뺐어요')&&$('#bss'))act.bases()})},
  bring(){bring={t:'',memo:true};sheet(top_('앱에서 가져오기')+`<p class="tip">앱의 설정에서 ‘담은 곳 모두 공유’를 누르고 복사한 글을 붙여넣어 주세요. 위시와 별점도 함께 와요.</p><label for="fi">복사한 글</label><textarea id="fi"></textarea><div class="wrap" id="fc" style="margin-top:12px"></div><p class="tip">메모를 올리면 친구들이 볼 수 있어요.</p><div id="fb"></div>`);bringUI()},
  bmemo(v){bring.memo=!!v;bringUI()},
  async bringgo(v,b){const{add,fill}=toBring(),l=[...add,...fill];b.disabled=true;if(await tryIt(async()=>{for(let i=0;i<l.length;i+=20)await Promise.all(l.slice(i,i+20).map(r=>db.put(r)))},[add.length&&add.length+'곳을 올렸어요',fill.length&&`${fill.length}곳의 빈칸을 채웠어요`].filter(Boolean).join(' · '))){hide();showAll=true;render()}else bringUI()},
  /* 초기화: 내 것만, 또는 주인이 모두의 것을. 들어온 친구와 기본 장소는 그대로 */
- wipe(){const me=S.recs.filter(r=>r.by==S.me),row=(t,l)=>`<li>${t} <b>${l.length}곳</b></li>`,cnt=(t,l)=>row(t,l)+`<li>그중 한 줄 추천 <b>${l.filter(r=>r.text).length}개</b></li><li>그중 별점 <b>${l.filter(r=>r.rate).length}개</b></li>`;
-  sheet(top_('초기화')+`<p class="sub">내가 올린 것</p><ul class="wl">${cnt('내가 고른 곳',me)}</ul><button class="big wipe" data-a="wipego" data-v="me"${me.length?'':' disabled'}>내가 올린 것 모두 지우기</button>
-  ${S.owner&&S.recs.length>me.length?`<p class="sub">친구들 것까지</p><ul class="wl">${cnt('모두가 고른 곳',S.recs)}</ul><button class="wide" data-a="wipego" data-v="all">친구들 것까지 모두 지우기</button><p class="tip">되돌릴 수 없어요. 친구들에게 먼저 알려 주세요.</p>`:''}<p class="tip">같이 쓰는 친구, 초대 링크, 기본 장소는 그대로 남아요.</p><p class="acts"><button class="txt" data-a="club">취소</button></p>`)},
+ wipe(){const me=S.recs.filter(r=>r.by==S.me),row=(t,n)=>`<div class="sr"><span>${t}</span><em>${n}</em></div>`,cnt=(t,l)=>row(t,l.length+'곳')+row('그중 한 줄 추천',l.filter(r=>r.text).length+'개')+row('그중 별점',l.filter(r=>r.rate).length+'개');
+  sheet(top_('초기화')+`<div class="stg">${sec('내가 올린 것',cnt('내가 고른 곳',me)+link('wipego','내가 올린 것 모두 지우기','','me',!me.length))}
+  ${S.owner&&S.recs.length>me.length?sec('친구들 것까지',cnt('모두가 고른 곳',S.recs)+link('wipego','친구들 것까지 모두 지우기','','all'),'되돌릴 수 없어요. 친구들에게 먼저 알려 주세요.'):''}<p class="tip">같이 쓰는 친구, 초대 링크, 기본 장소는 그대로 남아요.</p>${back}</div>`)},
  wipego(v,b){twice(b,'한 번 더 누르면 모두 지워져요',async()=>{const l=S.recs.filter(r=>v=='all'||r.by==S.me);b.disabled=true;if(await tryIt(()=>db.wipe(l))){gone=v=='me'?l:null;hide();toast(l.length+'곳을 지웠어요',gone?'<button data-a="unwipe">되돌리기</button>':'')}else b.disabled=false})},
  async unwipe(){const l=gone||[];gone=null;$('#toast').hidden=true;await tryIt(async()=>{for(let i=0;i<l.length;i+=20)await Promise.all(l.slice(i,i+20).map(({id,at,by,...r})=>db.put(r)))},l.length+'곳을 되돌렸어요')}};
 document.addEventListener('click',e=>{const b=e.target.closest('[data-a]');if(b)act[b.dataset.a](b.dataset.v,b)});
@@ -1101,6 +1145,20 @@ const add_=s=>new Promise((ok,no)=>{const e=document.createElement('script');e.s
 {const drag=(sel,part,end)=>{let y=null;const e=$(sel);e.addEventListener('touchstart',t=>{y=phone()&&t.touches.length==1&&t.target.closest(part)?t.touches[0].clientY:null},{passive:true});e.addEventListener('touchcancel',()=>{y=null});e.addEventListener('touchend',t=>{if(y==null)return;const d=t.changedTouches[0].clientY-y;y=null;if(Math.abs(d)>40)end(d,e)})};
  drag('#list','.grab,.top',d=>{const c=document.body.classList;if(d<0){if(!c.contains('lbig'))act.lbig()}else if(c.contains('lbig'))act.lbig();else act.fit()});
  drag('#sheet','.hero',(d,e)=>{if(d>0&&e.scrollTop<=0)act.close()})}
+/* 설정에서 그룹 순서 옮기기: 줄을 꾹 누르거나 손잡이를 바로 끎. 순서는 이 기기에만 기억 */
+{const box=$('#sheet');let d=null;
+ const row=t=>t.closest('#gl [data-g]'),save=()=>{keepOrder([...document.querySelectorAll('#gl [data-g]')].map(e=>e.dataset.g));changed()},
+  lift=()=>{d.on=true;d.el.classList.add('lift');navigator.vibrate?.(15)},
+  stop=ok=>{if(!d)return;clearTimeout(d.t);const o=d;d=null;if(!o.on)return;o.el.classList.remove('lift');o.el.style.transform='';box.addEventListener('click',e=>{e.stopPropagation();e.preventDefault()},{capture:true,once:true,signal:AbortSignal.timeout(300)});if(ok&&o.el.isConnected)save()};
+ box.addEventListener('pointerdown',e=>{const el=row(e.target);if(!el||d||e.button||e.target.closest('.pl1'))return;d={el,id:e.pointerId,x:e.clientX,y:e.clientY,on:false};if(e.target.closest('.gh'))lift();else d.t=setTimeout(()=>d&&lift(),350)});
+ addEventListener('pointermove',e=>{if(!d||e.pointerId!=d.id)return;if(!d.on){if(Math.hypot(e.clientX-d.x,e.clientY-d.y)>8)stop();return}
+  const mid=x=>x.offsetTop+x.offsetHeight/2,at=()=>mid(d.el)+e.clientY-d.y,n=d.el.nextElementSibling,p=d.el.previousElementSibling;
+  if(n&&at()>mid(n)){d.y+=n.offsetHeight;d.el.before(n)}else if(p&&at()<mid(p)){d.y-=p.offsetHeight;d.el.after(p)}
+  d.el.style.transform=`translateY(${e.clientY-d.y}px)`});
+ addEventListener('pointerup',e=>{if(d&&e.pointerId==d.id)stop(true)});addEventListener('pointercancel',e=>{if(d&&e.pointerId==d.id)stop()});
+ box.addEventListener('touchmove',e=>{if(d?.on)e.preventDefault()},{passive:false});
+ box.addEventListener('contextmenu',e=>{if(row(e.target))e.preventDefault()});
+ box.addEventListener('keydown',e=>{const h=e.target.closest('.gh');if(!h||!/^Arrow(Up|Down)$/.test(e.key))return;e.preventDefault();const el=row(h),k=el.dataset.g,up=e.key=='ArrowUp',o=up?el.previousElementSibling:el.nextElementSibling;if(!o)return;up?el.after(o):el.before(o);save();$(`#gl [data-g="${k}"] .gh`)?.focus()})}
 </script><script>'use strict';
 /* 취향 맨 아래 단어 구름: 메모에 적은 말을 세어 많이 쓴 말일수록 크게. 그때그때 이 기기에서 계산하고 어디에도 보내거나 저장하지 않음 */
 /* [메모에서 찾을 앞부분, 보여 줄 말]. 맛있어·맛있는·맛있음을 하나로 묶음 */
@@ -1147,6 +1205,75 @@ $('#course').addEventListener('keydown',e=>{if(e.key!='Enter'||e.isComposing||!e
 /* 폰 키보드가 올라와도 결과가 보이게 검색 칸을 위로 올림 */
 $('#course').addEventListener('focusin',e=>{if(e.target.dataset?.q&&phone())setTimeout(()=>e.target.scrollIntoView({block:'start',behavior:'smooth'}),250)});
 </script><script>'use strict';
+/* 뽑기 그림. 결과 화면을 먼저 그려 두고 그 위에 덮어 보여 준 뒤 걷어 냄. 누르면 바로 건너뜀 */
+const calm=()=>matchMedia('(prefers-reduced-motion:reduce)').matches,OUTB='cubic-bezier(.2,1.25,.35,1)',EASE='cubic-bezier(.22,.8,.25,1)';
+let endShow=null;
+function showOver(html,cls){endShow?.();const o=document.createElement('div');o.id='show';o.className=cls;o.setAttribute('role','status');o.innerHTML=html;document.body.append(o);endShow=()=>{endShow=null;o.remove()};o.onclick=()=>endShow?.();return o}
+const play1=(e,f,delay,duration,easing=EASE)=>e.animate(f,{delay,duration,easing,fill:'both'});
+/* 결과 카드를 베껴 종이 안에 넣어 두고, 종이를 그 카드 자리로 키우면서 바꿔치기 */
+const innerOf=c=>`<div class="${c.className} in1" style="width:${c.offsetWidth}px;height:${c.offsetHeight}px" aria-hidden="true">${c.innerHTML}</div>`;
+function land(e,r,sb,k,from,d){e.animate([from,{left:(r.left-sb.left)/k+'px',top:(r.top-sb.top)/k+'px',width:r.width/k+'px',height:r.height/k+'px',transform:'none',borderRadius:'20px'}],{delay:d,duration:430,easing:'cubic-bezier(.3,.9,.25,1)',fill:'forwards'});
+ for(const c of e.children)c.classList.contains('in1')?play1(c,[{opacity:0},{opacity:1}],d+130,220):play1(c,[{opacity:1},{opacity:0}],d+20,140)}
+/* 기계는 위로 빠짐 */
+const liftOff=(l,sb,k,d)=>{for(const e of l)e.animate([{translate:'0 0'},{translate:'0 10px',offset:.22},{translate:`0 ${-(sb.top+420*k)/(e.className=='st'?1:k)}px`}],{delay:d,duration:380,easing:'ease-in',fill:'forwards'})};
+const doneAt=(o,d)=>{o.animate([{opacity:1},{opacity:0}],{delay:d-180,duration:180,fill:'forwards'}).onfinish=()=>o.isConnected&&endShow?.()},fitK=()=>Math.min(1,(innerHeight-120)/470);
+/* 식권 기계: 단추 → 화면이 돌아감 → 식권이 한 장씩 나와 쌓임 → 목록의 카드 자리로 커지며 바뀜 */
+function ticketShow(cards,em,roll){if(calm()||!cards.length)return;
+ const n=cards.length,reel=[...roll,...roll,em],o=showOver(`<p class="st">식권 뽑는 중이에요</p><div class="stage"><div class="mc"><div class="mk"><b>식권</b><i class="lp"></i><i class="lp"></i><i class="lp"></i></div><div class="scr"><div class="reel">${reel.map(e=>`<i>${e}</i>`).join('')}</div></div><div class="pn"><u></u><u></u><s></s></div></div><div class="ch"></div><div class="sh1"></div>${cards.map((c,i)=>`<div class="tk1" style="z-index:${3+i}"><b>${i+1}</b><span>${em}</span><small>식권</small>${innerOf(c)}</div>`).join('')}</div>`,'tshow');
+ const q=s=>o.querySelector(s),k=fitK(),A=play1,stage=q('.stage'),mc=q('.mc'),ch=q('.ch');stage.style.setProperty('--k',k);
+ const T1=1050,GAP=430,LIST=T1+(n-1)*GAP+700,END=LIST+600;
+ A(q('.st'),[{opacity:0,transform:'translateY(10px)'},{opacity:1,transform:'none'}],80,320);
+ for(const e of[mc,ch])A(e,[{opacity:0,transform:'translateY(70px) scale(.84)'},{opacity:1,offset:.25},{opacity:1,transform:'none'}],0,460,OUTB);
+ A(q('.pn s'),[{transform:'none'},{transform:'translateY(5px)',offset:.4},{transform:'none'}],430,260);
+ A(q('.reel'),[{transform:'translateY(0)'},{transform:`translateY(${-(reel.length-1)*104}px)`}],520,900,'cubic-bezier(.35,.1,.2,1)');
+ /* 덜컹: 식권이 나올 때마다 기계가 살짝 눌림 */
+ cards.forEach((_,i)=>mc.animate([{transform:'none'},{transform:'translateY(4px) scale(1.012,.985)',offset:.35},{transform:'none'}],{delay:T1+i*GAP-60,duration:300,easing:'ease-out',composite:'add'}));
+ o.querySelectorAll('.lp').forEach((e,i)=>A(e,[{background:'#ffffff66'},{background:'#fff'},{background:'#ffffff66'},{background:'#fff'}],520+i*90,900,'steps(4)'));
+ A(q('.sh1'),[{opacity:0},{opacity:1}],T1+430,160);
+ const sb=stage.getBoundingClientRect(),rot=[-5,4,-1.5],px=[-9,10,0];
+ o.querySelectorAll('.tk1').forEach((e,i)=>{const r=cards[i].getBoundingClientRect(),y=300+i*17,t=T1+i*GAP;A(e,[{opacity:0},{opacity:1}],t-20,1);
+  A(e,[{transform:'translateY(118px)',easing:'cubic-bezier(.3,.7,.4,1)'},{transform:'translateY(152px)',offset:.24,easing:'linear'},{transform:'translateY(152px)',offset:.32,easing:'cubic-bezier(.3,.7,.4,1)'},{transform:'translateY(196px)',offset:.56,easing:'cubic-bezier(.5,0,.8,.5)'},{transform:`translate(${px[i]}px,${y+5}px) rotate(${rot[i]}deg)`,offset:.86,easing:'ease-out'},{transform:`translate(${px[i]}px,${y}px) rotate(${rot[i]}deg)`}],t,620,'linear');
+  land(e,r,sb,k,{left:'66px',top:0,width:'168px',height:'84px',transform:`translate(${px[i]}px,${y}px) rotate(${rot[i]}deg)`,borderRadius:'12px'},LIST+130+i*60)});
+ liftOff([mc,ch,q('.st')],sb,k,LIST-60);q('.sh1').animate([{opacity:1},{opacity:0}],{delay:LIST+60,duration:160,fill:'forwards'});
+ navigator.vibrate?.([12,T1-12,18,GAP-18,18,GAP-18,18].slice(0,2+n*2));
+ doneAt(o,END+150)}
+/* 가챠 기계: 레버를 돌리면(가만있으면 저절로) 캡슐이 떨어지고, 열리면 코스 종이가 펼쳐져 목록이 됨 */
+const CAPC=['#ef3340','#00b493','#3f7fe0','#fe9c00','#f86c9c'],capsule=(c,x='')=>`<div class="cp ${x}" style="--c:${c}"><i class="pp"></i><i class="cb"></i><i class="ct"></i></div>`;
+function gachaShow(cards,rows){if(calm()||!cards.length)return;
+ const n=cards.length,col=CAPC[Math.random()*3|0],at=[[14,138],[62,146],[112,140],[158,136],[36,98],[86,102],[136,96],[62,60],[112,62]],o=showOver(`<p class="st">레버를 돌려 주세요</p><div class="stage"><div class="gm"><div class="dm">${at.map(([x,y],i)=>`<div class="cw" style="left:${x}px;top:${y}px;rotate:${(i*67)%360}deg">${capsule(CAPC[i%5])}</div>`).join('')}<s></s></div><div class="gb"><b>코스 뽑기</b><div class="dial"><div class="kn"><u></u></div></div><svg class="tn" viewBox="0 0 140 140"><path d="M25 38A55 55 0 0 1 115 38M115 38l2-15M115 38l-15-2"/></svg><div class="ho">${capsule(col,'c0')}</div></div></div><div class="sh1"></div>${capsule(col,'c1')}${rows.map(([e,t],i)=>`<div class="pg" style="z-index:${20-i}">${i?'<u></u>':''}<span>${e}</span><small>${esc(t)}</small>${innerOf(cards[i])}</div>`).join('')}</div>`,'gshow');
+ const q=s=>o.querySelector(s),k=fitK(),stage=q('.stage'),gm=q('.gm'),kn=q('.kn'),c1=q('.c1'),st=q('.st');stage.style.setProperty('--k',k);
+ const sb=stage.getBoundingClientRect(),rects=cards.map(c=>c.getBoundingClientRect());
+ play1(st,[{opacity:0,transform:'translateY(10px)'},{opacity:1,transform:'none'}],80,320);play1(gm,[{opacity:0,transform:'translateY(70px) scale(.84)'},{opacity:1,offset:.25},{opacity:1,transform:'none'}],0,460,OUTB);
+ const hint=q('.tn').animate([{opacity:.25,transform:'rotate(-14deg)'},{opacity:1,transform:'rotate(12deg)'}],{delay:350,duration:520,iterations:Infinity,direction:'alternate',easing:'ease-in-out',fill:'both'});
+ let a=0,last=null,ran=false,tm=setTimeout(()=>run(),1700);
+ const ang=e=>{const r=kn.getBoundingClientRect();return Math.atan2(e.clientY-r.top-r.height/2,e.clientX-r.left-r.width/2)*180/Math.PI};
+ q('.dial').onpointerdown=e=>{if(ran)return;clearTimeout(tm);last=ang(e);e.currentTarget.setPointerCapture(e.pointerId)};
+ q('.dial').onpointermove=e=>{if(last==null||ran)return;const x=ang(e);let d=x-last;d-=360*Math.round(d/360);last=x;a+=d;kn.style.transform=`rotate(${a}deg)`;if(Math.abs(a)>150)run()};
+ q('.dial').onpointerup=q('.dial').onpointercancel=()=>{if(last!=null&&!ran)run()};
+ o.onclick=e=>{if(!e.target.closest('.dial'))endShow?.()};
+ function run(){if(ran||!o.isConnected)return;ran=true;clearTimeout(tm);hint.cancel();q('.tn').style.display='none';st.textContent='코스 뽑는 중이에요';
+  const s=a<0?-1:1,to=a+s*Math.max(120,360-Math.abs(a)),D=750,O=D+560,OPEN=O+520,P=OPEN+100,H=44,W=190,top=226-n*H/2,GO=P+n*70+480;
+  /* 두 번 걸리듯 드르륵 */
+  play1(kn,[{transform:`rotate(${a}deg)`,easing:'cubic-bezier(.5,0,.3,1.3)'},{transform:`rotate(${(a+to)/2}deg)`,offset:.5,easing:'cubic-bezier(.5,0,.3,1.3)'},{transform:`rotate(${to}deg)`}],0,D-60,'linear');
+  o.querySelectorAll('.cw').forEach((e,i)=>e.animate([0,1,-1,.7,-.8,.4,0].map((m,j)=>({transform:`translate(${m*(3+i%3)}px,${-Math.abs(m)*(4+i*5%7)}px) rotate(${m*14*(i%2?1:-1)}deg)`})),{duration:D+60+i*14,easing:'linear'}));
+  /* 구멍 안에 떨어짐 → 밖으로 튀어나옴 → 가운데로 */
+  play1(q('.c0'),[{transform:'translateY(-64px) rotate(-60deg)'},{transform:'none'}],D-130,240,'cubic-bezier(.5,0,.8,.6)');play1(q('.c0'),[{opacity:1},{opacity:0}],D+130,1);
+  play1(c1,[{opacity:0},{opacity:1}],D+129,1);
+  play1(c1,[{transform:'translate(118px,334px)',easing:'cubic-bezier(.3,.4,.6,1)'},{transform:'translate(118px,322px) rotate(20deg) scale(1.08)',offset:.22,easing:'cubic-bezier(.5,0,.9,.6)'},{transform:'translate(118px,410px) rotate(60deg) scale(1.08)',offset:.6,easing:'ease-out'},{transform:'translate(118px,392px) rotate(75deg) scale(1.08)',offset:.8,easing:'ease-in'},{transform:'translate(118px,410px) rotate(90deg) scale(1.08)'}],D+130,400,'linear');
+  play1(q('.sh1'),[{opacity:0},{opacity:1}],D+300,140);q('.sh1').animate([{opacity:1},{opacity:0}],{delay:O,duration:120,fill:'forwards'});
+  liftOff([gm,st],sb,k,O-60);
+  c1.animate([{transform:'translate(118px,410px) rotate(90deg) scale(1.08)',easing:'cubic-bezier(.3,.8,.3,1.1)'},{transform:'translate(118px,196px) rotate(360deg) scale(2)',offset:.68},{transform:'translate(118px,196px) rotate(352deg) scale(2)',offset:.78},{transform:'translate(118px,196px) rotate(368deg) scale(2)',offset:.9},{transform:'translate(118px,196px) rotate(360deg) scale(2)'}],{delay:O,duration:OPEN-O,fill:'forwards'});
+  /* 퐁 하고 열림 */
+  c1.querySelector('.ct').animate([{transform:'none',opacity:1},{transform:'translate(-14px,-62px) rotate(-38deg)',opacity:1,offset:.6},{transform:'translate(-22px,-78px) rotate(-52deg)',opacity:0}],{delay:OPEN,duration:420,easing:'cubic-bezier(.15,.8,.4,1)',fill:'forwards'});
+  c1.querySelector('.cb').animate([{transform:'none',opacity:1},{transform:'translate(10px,58px) rotate(22deg)',opacity:1,offset:.6},{transform:'translate(14px,80px) rotate(32deg)',opacity:0}],{delay:OPEN,duration:420,easing:'cubic-bezier(.15,.8,.4,1)',fill:'forwards'});
+  c1.querySelector('.pp').animate([{transform:'none',opacity:1},{transform:'scale(1.7,.5)',opacity:0}],{delay:OPEN+60,duration:140,fill:'forwards'});
+  o.querySelectorAll('.pg').forEach((e,i)=>{const y=top+i*H,f=`translate(55px,${y}px)`;
+   play1(e,[{opacity:0},{opacity:1}],P+i*70,1);play1(e,i?[{transform:f+' perspective(500px) rotateX(-92deg)'},{transform:f+' perspective(500px) rotateX(0deg)'}]:[{transform:f+' scale(.3,.5)'},{transform:f}],P+i*70,i?190:180,i?'cubic-bezier(.3,1.4,.5,1)':EASE);
+   land(e,rects[i],sb,k,{left:0,top:0,width:W+'px',height:H+'px',transform:f,borderRadius:n<2?'14px':i?i==n-1?'0 0 14px 14px':'0':'14px 14px 0 0'},GO+i*50)});
+  navigator.vibrate?.([12,300,12,D-194,22,OPEN-D-152,28]);doneAt(o,GO+(n-1)*50+560)}
+ return run}
+addEventListener('keydown',e=>{if(e.key=='Escape'&&endShow){e.stopPropagation();endShow()}},true);
+</script><script>'use strict';
 /* 아래 탭: 0 지도, 1 뭐 먹지(식권), 4 뭐 하지(plan.js), 2 취향(통계), 3 설정. 둘 다 이미 보이는 추천으로 그때그때 계산하고 따로 저장하지 않음 */
 function setPage(n){if(n==3){draft=null;return act.club()}if(!draft||page==3)hide();document.activeElement.blur();page=n;$('#course').hidden=!n;navOn();if(n)drawPage(true)}
 function drawPage(top){const e=$('#course'),y=top?0:e.scrollTop,x=[...e.querySelectorAll('.tabs')].map(t=>t.scrollLeft);const h=page==1?eatPage():page==4?planPage():tastePage();/* 한 사람의 취향은 그림까지 그 사람 색으로 */e.innerHTML=`<div class="in"${page==2&&who2.length==1?` style="--go:${colorOf(who2[0])}"`:''}>${h}</div>`;e.scrollTop=y;if(!top)e.querySelectorAll('.tabs').forEach((t,i)=>{t.scrollLeft=x[i]||0})}
@@ -1157,7 +1284,7 @@ const josa=(w,a,b)=>{const c=w.charCodeAt(w.length-1)-44032;return w+(c<0||c>111
 const eat=(()=>{let o={};try{o=JSON.parse(localStorage.eat||'{}')}catch(e){}return{mode:0,gu:new Set((o.gu||[]).filter(i=>MAP.gu[i])),st:new Set((o.st||[]).filter(n=>typeof n=='string')),max:[1,2,3].includes(o.max)?o.max:9,want:new Set,skip:new Set,set:false,got:null,seen:new Set,duo:null}})();
 const keepEat=()=>{try{localStorage.eat=JSON.stringify({gu:[...eat.gu],st:[...eat.st],max:eat.max})}catch(e){}};
 /* 0 밥, 2 카페, 3 디저트, 4 술. 1은 예전 '저녁'으로 비워 둠 */
-const MODES=[['밥','뭐 먹지?','식당'],null,['카페','카페 어디 가지?','카페'],['디저트','디저트 뭐 먹지?','디저트 가게'],['술','어디서 한잔할까?','술집']],isMeal=p=>WAYS.eat[2].includes(p.cat);
+const MODES=[['밥','뭐 먹지?','식당'],null,['카페','카페 어디 가지?','카페'],['디저트','디저트 뭐 먹지?','디저트 가게'],['술','어디서 한잔할까?','술집']],/* 고르는 단추의 이모지와, 식권 기계 화면에서 돌아가는 것들 */EATEM=['🍚',,'☕','🍰','🍷'],ROLL=[['🍜','🍕','🍣','🍔','🥘'],,['🧋','🥐','🍵','🥤','🍪'],['🍩','🍦','🧁','🍮','🥐'],['🍺','🍸','🍶','🥂','🍹']],isMeal=p=>WAYS.eat[2].includes(p.cat);
 /* 고기 빼기는 소·돼지·닭을 한 번에. 다른 줄끼리는 모두 맞는 곳만, 같은 줄에서 여럿이면 그중 하나면 됨 */
 const hasK=(p,k)=>k=='meat'?MEAT.some(m=>has(p,m)):has(p,k);
 const tagRow=s=>{const t=TAGS.find(t=>t[0]===s);return t?t[4]||1:0};
@@ -1195,7 +1322,7 @@ $('#course').addEventListener('keydown',e=>{slideKey=!!e.target.dataset?.r});$('
 function setBox(o,a,l){const g=MAP.gu.map((x,i)=>[x.n,i,l.filter(p=>p.gu==i).length]).filter(x=>x[2]||o.gu.has(x[1])).sort((x,y)=>y[2]-x[2]);
  return`<div class="eset"><div class="tabs">${opt(!o.gu.size&&!o.st.size,a+'all','','서울 어디든')}</div><p>구</p><div class="tabs">${g.map(([t,i,c])=>opt(o.gu.has(i),a+'gu',i,`${t} <em>${c}</em>`)).join('')}</div>${stPick(a,o,n=>l.filter(p=>p.st.includes(n)).length)}</div>`}
 const eatSet=()=>setBox(eat,'e',places.filter(p=>p.recs.length&&isEat(p)));
-function eatPage(){const got=(eat.got||[]).map(k=>places.find(p=>keyOf(p)==k)).filter(Boolean),m=MODES[eat.mode],head=t=>`<div class="mh"><h2>${t}</h2><div class="sg" role="group" aria-label="무엇을 고를까">${MODES.map((m,v)=>m&&`<button data-a="elate" data-v="${v}" class="${!eat.duo&&eat.mode==v?'on':''}" aria-pressed="${!eat.duo&&eat.mode==v}">${m[0]}</button>`).filter(Boolean).join('')}</div></div>`;
+function eatPage(){const got=(eat.got||[]).map(k=>places.find(p=>keyOf(p)==k)).filter(Boolean),m=MODES[eat.mode],head=t=>`<div class="mh"><h2>${t}</h2><div class="sg em" role="group" aria-label="무엇을 고를까">${MODES.map((m,v)=>m&&`<button data-a="elate" data-v="${v}" class="${!eat.duo&&eat.mode==v?'on':''}" aria-pressed="${!eat.duo&&eat.mode==v}" aria-label="${m[0]}">${EATEM[v]}</button>`).filter(Boolean).join('')}</div></div>`;
  const lcd=eat.duo?`<button class="lcd duo" data-a="eset"><span>${eat.duo.length>3?esc(nickOf(eat.duo[0]))+` 외 ${eat.duo.length-1}명이`:eat.duo.map(u=>esc(nickOf(u))).join(' · ')+' '+together(eat.duo.length)} 갈 곳</span><i>그만</i></button>`:got.length?'':`<div class="rws">${rowBtn(eat,'e',esc(areaText()),eatSet)}${slideRow('emax',I_WON,'예산',ECAPS,eat.max,9)}</div>`;
  if(got.length)return`<div class="vm out">${head('식권 나왔어요')}${lcd}<div class="mslot"></div></div><div class="tks">${got.map((p,i)=>{const w=p.recs.find(r=>r.text.trim());return`<button class="tt" style="--i:${i}" data-a="place" data-v="${p.id}"><b class="n">${i+1}</b><span><strong>${esc(p.name)}</strong><small>${[costText(p),p.st.length?esc(p.st[0])+'역':MAP.gu[p.gu].n,p.avg&&`<b class="rate">${svg(STAR)}${p.avg}</b>`].filter(Boolean).join(' · ')}</small>${stickers(p)}</span><i>${kindSvg(p)}${esc((subOf(p)?.name||CATS[p.cat][0]))}</i>${w?`<em class="q">${svg(NOTE)}<u>${esc(w.text.replace(/\s+/g,' ').trim())}</u></em>`:''}</button>`}).join('')}</div>
   <div class="two2"><button class="wide" data-a="eback">조건 바꾸기</button><button class="big" data-a="ego">다시 뽑기</button><button class="shr" data-a="eshare" aria-label="친구에게 공유">${svg(SHARE)}</button></div>`;
@@ -1255,7 +1382,7 @@ const redraw=()=>{keepEat();eat.got=null;eat.seen.clear();drawPage()},flip=(s,v)
 Object.assign(act,{page(v){if(page!=v||v==3)setPage(+v);else if(!page)reset();else{$('#course').scrollTop=0;if(page==1&&eat.got)act.eback();if(page==4&&go.got)act.gback()}},
  elate(v){const was=eat.mode;eat.mode=MODES[+v]?+v:0;eat.duo=null;if(was!=eat.mode){eat.want.clear();eat.skip.clear()}redraw()},eset(v){if(eat.duo){eat.duo=null;return redraw()}eat.set=eat.set==v?'':v;drawPage()},eall(){eat.gu.clear();eat.st.clear();redraw()},egu(v){flip(eat.gu,+v);redraw()},est(v){flip(eat.st,v);stFind.e='';redraw()},emax(v){eat.max=+v;redraw()},
  ekey(v){v=subId(v);if(v=='meat'){flip(eat.skip,v);return redraw()}if(eat.want.has(v)){eat.want.delete(v);eat.skip.add(v)}else if(eat.skip.has(v))eat.skip.delete(v);else eat.want.add(v);redraw()},eany(){eat.want.clear();eat.skip.clear();redraw()},ewide(k){if(k=='max')eat.max=9;if(k=='area'){eat.gu.clear();eat.st.clear()}if(k=='food'){eat.want.clear();eat.skip.clear()}redraw()},
- ego(){eat.set=false;drawThree();drawPage(true);const c=$('.tks');if(c)c.classList.add('new')},eback(){eat.got=null;drawPage(true)},eshare(){const l=eat.got.map(k=>places.find(p=>keyOf(p)==k)).filter(Boolean);send(`${eat.duo?together(eat.duo.length)+' 뭐 먹지?':MODES[eat.mode][1]}\n\n`+l.map((p,i)=>`${i+1}. ${cardText(p)}`).join('\n\n'),'복사했어요')},
+ ego(){eat.set=false;drawThree();drawPage(true);const c=$('.tks'),m=eat.duo?0:eat.mode;if(c)ticketShow([...c.children],EATEM[m]||EATEM[0],ROLL[m]||ROLL[0])},eback(){eat.got=null;drawPage(true)},eshare(){const l=eat.got.map(k=>places.find(p=>keyOf(p)==k)).filter(Boolean);send(`${eat.duo?together(eat.duo.length)+' 뭐 먹지?':MODES[eat.mode][1]}\n\n`+l.map((p,i)=>`${i+1}. ${cardText(p)}`).join('\n\n'),'복사했어요')},
  t5cat(v){v=+v;Object.assign(at5,{cat:at5.cat==v?-1:v,leaf:null});all5=false;drawPage()},t5leaf(v){v=subId(v);at5.leaf=at5.leaf===v?null:v;all5=false;drawPage()},t5gu(v){v=+v;at5.gu=at5.gu==v?-1:v;all5=false;drawPage()},
  /* 취향에서 누른 것을 지도 목록으로: 그 사람 것만, 누른 음식·동네·예산만 */
  tgo(v){const u=who2[0],[k,x]=v.split(':'),us=[...who2];if(metro)setMode(false);setNv(false);setPage(0);setWay('');reset();flt.who.add(u);if(k=='word'){us.forEach(u=>flt.who.add(u));setQuery(x)}if(k=='won')flt.won.add(x);if(k=='sub'){const s=subId(x);BASE[s]?setFilter(BASE[s]):setFilter(catOfSub(s),s)}if(k=='gu')select(+x);else{showAll=true;render();home()}},
@@ -1265,7 +1392,7 @@ Object.assign(act,{page(v){if(page!=v||v==3)setPage(+v);else if(!page)reset();el
 const go=(()=>{let o={};try{o=JSON.parse(localStorage.plan||'{}')}catch(e){}return{gu:new Set((o.gu||[]).filter(i=>MAP.gu[i])),st:new Set((o.st||[]).filter(n=>typeof n=='string')),max:CAPS.some(c=>c[0]==o.max)?o.max:99,n:[1,2,3,4,5].includes(o.n)?o.n:3,base:o.base!==false,kind:new Set((o.kind||[]).filter(isPlay)),nail:o.nail===true,plans:Object.fromEntries([1,2,3,4,5].map(n=>[n,typeof o.plans?.[n]=='string'&&o.plans[n].length==n&&/^[mcbpg]+$/.test(o.plans[n])?o.plans[n]:['','p','mp','mpc','mpcb','mpcpb'][n]])),slot:-1,set:'',got:null,seen:new Set}})();
 const keepGo=()=>{try{localStorage.plan=JSON.stringify({gu:[...go.gu],st:[...go.st],max:go.max,n:go.n,base:go.base,kind:[...go.kind],nail:go.nail,plans:go.plans})}catch(e){}};
 /* 자리마다 고르는 종류. 구성은 'mpm'처럼 글자를 이어 적고, 몇 곳인지에 따라 따로 기억함 */
-const SLOT={m:['식사',p=>p.cat==0,CATS[0]],c:['카페',p=>p.cat==CAFE||p.cat==SWEET,CATS[CAFE]],b:['술집',p=>p.cat==BAR,CATS[BAR]],p:['놀기',p=>isPlay(p.cat),['',WAYS.play[3],WAYS.play[1]]],g:['공부',p=>p.cat==2,CATS[2]]},plan=()=>go.plans[go.n];
+const SLOT={m:['먹기',p=>p.cat==0,WAYEM.eat],c:['카페',p=>p.cat==CAFE||p.cat==SWEET,EATEM[2]],b:['술집',p=>p.cat==BAR,EATEM[4]],p:['놀기',p=>isPlay(p.cat),WAYEM.play],g:['공부하기',p=>p.cat==2,WAYEM.god]},plan=()=>go.plans[go.n];
 /* 1인 비용(만원). 산·공원과 도서관은 안 적혀 있어도 무료로 봄 */
 const MANWON=[0,1,2,3,5],spend=p=>costOf(p)!=null?[MANWON[costOf(p)],MANWON[costTop(p)]]:p.cat==NAT||p.sub=='clib'?[0,0]:null,most=p=>spend(p)?.[1]??0;
 const inGo=p=>!go.gu.size&&!go.st.size||go.gu.has(p.gu)||[...go.st].some(n=>nearSt(p,n)),/* 구성에 있는 종류만. 뷰티(네일·속눈썹·미용실)는 예약하고 가는 곳이라 켰을 때만 넣고, 그때는 놀거리 종류와 상관없이 넣음 */goAll=p=>[...plan()].some(k=>SLOT[k][1](p))&&(p.sub=='cbeauty'?go.nail:!isPlay(p.cat)||!go.kind.size||go.kind.has(p.cat))&&(p.recs.length||go.base&&!isMeal(p));
@@ -1298,7 +1425,7 @@ function planPage(){const l=goGot(),box=goBox();
   <div class="two2"><button class="wide" data-a="gback">조건 바꾸기</button><button class="big" data-a="ggo">다시 짜기</button><button class="shr" data-a="gshare" aria-label="친구에게 공유">${svg(SHARE)}</button></div>`;
  const pool=goPool(),lostAt=go.n<2?0:goFit().filter(p=>p.recs.length&&!pinsOf(p).length).length,ks=[...plan()],has=k=>ks.includes(k),sw=(a,on,t)=>`<button class="mixb" data-a="${a}" aria-pressed="${on}"><span>${t}</span><b class="tg2${on?' on':''}"></b></button>`,cnts=[...new Set(ks)].map(k=>[SLOT[k][0],pool.filter(SLOT[k][1]).length]),some=cnts.filter(x=>x[1]),zero=cnts.filter(x=>!x[1]).map(x=>x[0]),wide=!pool.length?[['max','예산을 풀면'],['area','서울 전체로 넓히면']].map(([k,t])=>[k,t,places.filter(p=>goAll(p)&&(k=='area'||inGo(p))&&(k=='max'||go.max==99||spend(p)&&most(p)<=go.max)).length]).filter(x=>x[2]):[];
  return`<div class="vm"><h2>뭐 하지?</h2>${box}
-  <p class="kt">어떤 순서로 갈까요? <small>눌러서 바꿔요</small></p><div class="slots" role="group" aria-label="코스 구성" style="--n:${go.n}">${ks.map((k,i)=>`<button data-a="gslot" data-v="${i}" class="${go.slot==i?'on':''}" aria-expanded="${go.slot==i}" aria-label="${i+1}번째 ${SLOT[k][0]}" style="${hue(SLOT[k][2][1])}">${svg(SLOT[k][2][2])}<span>${SLOT[k][0]}</span></button>`).join('')}</div>
+  <p class="kt">어떤 순서로 갈까요? <small>눌러서 바꿔요</small></p><div class="slots" role="group" aria-label="코스 구성" style="--n:${go.n}">${ks.map((k,i)=>`<button data-a="gslot" data-v="${i}" class="${go.slot==i?'on':''}" aria-expanded="${go.slot==i}" aria-label="${i+1}번째 ${SLOT[k][0]}"><i aria-hidden="true">${SLOT[k][2]}</i><span>${SLOT[k][0]}</span></button>`).join('')}</div>
   ${ks[go.slot]?`<div class="cnt knd pick" role="group" aria-label="${go.slot+1}번째에 갈 곳">${Object.entries(SLOT).map(([k,[t]])=>`<button data-a="gput" data-v="${k}" class="${ks[go.slot]==k?'on':''}" aria-pressed="${ks[go.slot]==k}">${t}</button>`).join('')}</div>`:''}
   ${has('p')?`<p class="kt">뭐 하고 놀까요?</p><div class="cnt knd" role="group" aria-label="놀거리">${[['','아무거나'],...WAYS.play[2].map(c=>[c,CATS[c][0]])].map(([c,t])=>{const on=c===''?!go.kind.size:go.kind.has(c);return`<button data-a="gkind" data-v="${c}" class="${on?'on':''}" aria-pressed="${on}">${t}</button>`}).join('')}</div>`:''}
   ${S.base.length&&(has('p')||has('g'))?sw('gbase',go.base,'공원·전시 등 기본 장소도 넣기'):''}${has('p')?sw('gnail',go.nail,'뷰티(네일·속눈썹 등)도 넣기'):''}
@@ -1306,7 +1433,7 @@ function planPage(){const l=goGot(),box=goBox();
   <div class="ehelp">${wide.length?`<p class="tip">조건을 하나 풀어 볼까요?</p><div class="wrap">${wide.map(([k,t,c])=>opt(false,'gwide',k,`${t} <em>${c}곳</em>`)).join('')}</div>`:`<p class="tip">${some.length?`${some.map(([t,c])=>`${t} ${c}곳`).join(', ')} 중에서 ${go.n>1?'걸어갈 수 있는 곳끼리 ':''}골라요.${zero.length?` 조건에 맞는 ${zero.join('·')} 자리는 없어서 빠져요.`:''}`:'조건에 맞는 곳이 아직 없어요. 지도에서 먼저 추천해 주세요.'}${go.max==99||!pool.length?'':' 예산을 안 적은 곳은 빠져요.'}${lostAt?` 역을 안 적은 ${lostAt}곳은 거리를 몰라 빠졌어요.`:''}</p>`}</div>`}
 const regoal=()=>{keepGo();go.got=null;go.seen.clear();drawPage()};
 Object.assign(act,{gset(v){go.set=go.set==v?'':v;drawPage()},gall(){go.gu.clear();go.st.clear();regoal()},ggu(v){flip(go.gu,+v);regoal()},gst(v){flip(go.st,v);stFind.g='';regoal()},gmax(v){go.max=+v;regoal()},gn(v){go.n=+v;go.slot=-1;regoal()},gslot(v){go.slot=go.slot==v?-1:+v;drawPage()},/* 고르면 다음 자리로 넘어가고, 마지막이면 닫힘 */gput(k){const l=[...plan()];if(!l[go.slot]||!SLOT[k])return;l[go.slot]=k;go.plans[go.n]=l.join('');go.slot=go.slot+1<go.n?go.slot+1:-1;regoal()},gnail(){go.nail=!go.nail;regoal()},gkind(v){v===''?go.kind.clear():flip(go.kind,+v);if(go.kind.size==4)go.kind.clear();regoal()},gbase(){go.base=!go.base;regoal()},gwide(k){if(k=='max')go.max=99;else{go.gu.clear();go.st.clear()}regoal()},
- ggo(){go.set='';go.slot=-1;drawPlan();drawPage(true);$('.crs')?.classList.add('new')},gback(){go.got=null;drawPage(true)},
+ ggo(){go.set='';go.slot=-1;drawPlan();drawPage(true);const l=goGot();if(l.length)gachaShow([...document.querySelectorAll('.crs .go1')],l.map(x=>[SLOT[x.k][2],SLOT[x.k][0]]))},gback(){go.got=null;drawPage(true)},
  /* 한 곳만 바꾸기: 나머지는 그대로 두고 앞뒤와 가까운 다른 곳으로 */
  gone(v){v=+v;const l=goGot(),o=l[v];if(!o)return;const L=l.map(x=>x.p),rest=L.filter((_,i)=>i!=v),left=go.max-rest.reduce((n,p)=>n+most(p),0),c=goPool().filter(p=>SLOT[o.k][1](p)&&!L.includes(p)&&(go.max==99||most(p)<=left)&&walkable(p,L,v));if(!c.length)return toast('걸어갈 수 있는 다른 곳이 없어요');
   const p=lucky(c,p=>taste(p,o.k,rest)/(.3+Math.max(...[L[v-1],L[v+1]].filter(Boolean).map(q=>far2(p,q)),0)));l[v]={k:o.k,p};go.got=l.map(x=>({k:x.k,id:keyOf(x.p)}));go.seen.add(keyOf(p));drawPage()},
