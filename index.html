@@ -308,7 +308,7 @@ footer{display:none}.ver{font-size:13px;color:var(--soft);text-align:center;marg
 #course .two2>.shr{flex:0 0 52px}.cnt.knd button{border-radius:23px}
 .chip.on:not([style]),.flt .chip.on:not([style]),#sheet .chip.on:not([style]){background:var(--go)!important;color:#fff;border-color:transparent}
 #course .pull{position:sticky;bottom:8px;z-index:2}
-/* ===== 새 디자인(v.1231.11) =====
+/* ===== 새 디자인(v.1231.13) =====
    연회색 바탕 + 흰 카드, 채우는 색은 모닝옐로우(2026 서울색) 위에 검정 글자, 위시만 블룸레드(2027 서울색).
    --fill 채우는 노랑, --go 글자와 아이콘(노랑 글씨는 흰 바탕에서 안 읽혀서 검정), --num 제목 옆 개수.
    글꼴: LINE Seed KR을 줄여 이름을 바꾼 것. (c) LY Corporation, SIL Open Font License 1.1 */
@@ -329,7 +329,7 @@ h2{font-weight:750!important;letter-spacing:-.035em}#course h2{font-size:26px!im
 /* 나란히 고르는 줄 */
 .sg,#ways{background:var(--seg)!important;border-radius:14px!important;border:0!important;padding:3px!important}
 .sg button,#ways button{border-radius:11px!important;font-weight:600!important;color:var(--soft)!important;background:none!important;border:0!important}
-.sg .on,#ways .on{background:var(--paper)!important;color:var(--ink)!important;font-weight:700!important;box-shadow:0 1px 3px #0000001f}#ways .on svg{color:var(--go)!important}
+.sg .on,#ways .on{background:var(--paper)!important;color:var(--ink)!important;font-weight:700!important;box-shadow:0 1px 3px #0000001f}#ways button{gap:0!important;padding:0!important;min-width:62px}#ways button{font-size:0!important}#ways i{font-style:normal;font-size:24px;line-height:1;letter-spacing:0}
 #vw,.x.sh,#fit{border:0!important}#vw{border-radius:14px!important;background:var(--paper)!important;box-shadow:0 1px 6px #0000000f;font-weight:600}
 #cats .chip{font-weight:600}.ph #cats .chip:not(.on){color:#4e5968!important}
 /* 조건은 흰 카드 하나에 얇은 줄로 */
@@ -379,7 +379,7 @@ if(/KAKAOTALK/i.test(navigator.userAgent))location.href='kakaotalk://web/openExt
 <div id="dock"><section id="list" hidden></section>
 <button id="gv" data-a="view" data-v="" hidden></button>
 <div id="bar"><button id="fit" data-a="fit" hidden>서울 전체</button><div id="find"><svg class="i" viewBox="0 0 24 24"><path d="M10.500 4a6.500 6.500 0 1 0 0 13 6.500 6.500 0 0 0 0-13zM15.500 15.500L20 20"/></svg><input id="q" type="text" enterkeyhint="search" autocomplete="off" placeholder="장소, 동네, 역, 닉네임 검색" aria-label="검색"><button id="clear" class="x" data-a="clear" aria-label="지우기" hidden>×</button></div><button id="add" data-a="add"><b>+</b> 추천</button></div>
-<footer>v.1231.11 · 경계 통계청 · 도서관 서울도서관 · 역 위치 © OpenStreetMap contributors · 색 2026 서울색 모닝옐로우 · 글꼴 LINE Seed<span id="sample" hidden> · 둘러보기용 예시 화면</span></footer></div>
+<footer>v.1231.13 · 경계 통계청 · 도서관 서울도서관 · 역 위치 © OpenStreetMap contributors · 색 2026 서울색 모닝옐로우 · 글꼴 LINE Seed<span id="sample" hidden> · 둘러보기용 예시 화면</span></footer></div>
 <main id="course" hidden></main>
 <nav id="pages" aria-label="화면"><button class="on" data-a="page" data-v="0" aria-pressed="true"><svg class="i" viewBox="0 0 24 24"><path d="M9 4L3 6.500v13.500l6-2.500 6 2.500 6-2.500V4l-6 2.500zM9 4v13.500M15 6.500V20"/></svg>지도</button><button data-a="page" data-v="1" aria-pressed="false"><svg class="i" viewBox="0 0 24 24"><path d="M7 3v18M4 3v5a3 3 0 0 0 6 0V3M17 12v9M17 3c-1.800 0-3 2.200-3 4.700S15.200 12 17 12s3-1.800 3-4.300S18.800 3 17 3z"/></svg>뭐 먹지</button><button data-a="page" data-v="4" aria-pressed="false"><svg class="i" viewBox="0 0 24 24"><path d="M6 17a2 2 0 1 0 .1 0zM18 3a2 2 0 1 0 .1 0zM8 19h7a3.500 3.500 0 0 0 0-7H9a3.500 3.500 0 0 1 0-7h7"/></svg>뭐 하지</button><button data-a="page" data-v="2" aria-pressed="false"><svg class="i" viewBox="0 0 24 24"><path d="M12 20C5 15 3 12 3 8.500a4.500 4.500 0 0 1 9-1 4.500 4.500 0 0 1 9 1C21 12 19 15 12 20z"/></svg>취향</button><button data-a="page" data-v="3" aria-pressed="false"><svg class="i" viewBox="0 0 24 24"><path d="M10.13 5.25L10.41 2.74L13.59 2.74L13.87 5.25L15.45 5.91L17.43 4.32L19.68 6.57L18.09 8.55L18.75 10.13L21.26 10.41L21.26 13.59L18.75 13.87L18.09 15.45L19.68 17.43L17.43 19.68L15.45 18.09L13.87 18.75L13.59 21.26L10.41 21.26L10.13 18.75L8.55 18.09L6.57 19.68L4.32 17.43L5.91 15.45L5.25 13.87L2.74 13.59L2.74 10.41L5.25 10.13L5.91 8.55L4.32 6.57L6.57 4.32L8.55 5.91zM12 8.8a3.2 3.2 0 1 0 0 6.4 3.2 3.2 0 0 0 0-6.4z"/></svg>설정</button></nav>
 <div id="toast" role="status" hidden></div>
@@ -416,7 +416,7 @@ const STATIONS=new Map();
 LINES.forEach((l,i)=>l[3].split(',').forEach(n=>STATIONS.set(n,[...(STATIONS.get(n)||[]),i])));
 </script><script>const NATURE_SUBS=[['pmall',8,'백화점·쇼핑몰'],['pedit',8,'편집샵'],['pgoods',8,'소품샵'],['ppop',8,'팝업'],['pmarket',8,'시장·플리마켓'],['ephoto',1,'사진관'],['cbeauty',1,'뷰티'],['eclass',1,'공방·클래스'],['eroom',1,'방탈출·보드게임'],['egame',1,'오락'],['vart',9,'전시·미술관'],['vmuse',9,'박물관'],['vshow',9,'공연'],['vmovie',9,'영화관'],['cpalace',9,'궁·유적지'],['vbook',9,'서점'],['nhan',10,'한강'],['npark',10,'공원'],['cmount',10,'산'],['ntrail',10,'숲길·둘레길'],['clib',2,'도서관'],['cstudy',2,'스터디카페']].map(([id,cat,name])=>({id,cat,name}));
 const HILLS=[['cmount', '북한산'], ['cmount', '도봉산'], ['cmount', '수락산'], ['cmount', '불암산'], ['cmount', '관악산'], ['cmount', '삼성산'], ['cmount', '호암산'], ['cmount', '청계산'], ['cmount', '우면산'], ['cmount', '대모산'], ['cmount', '구룡산'], ['cmount', '인왕산'], ['cmount', '북악산'], ['cmount', '낙산'], ['cmount', '남산'], ['cmount', '응봉산'], ['cmount', '안산'], ['cmount', '백련산'], ['cmount', '봉산'], ['cmount', '개운산'], ['cmount', '배봉산'], ['cmount', '용마산'], ['cmount', '봉화산'], ['cmount', '아차산'], ['cmount', '일자산'], ['cmount', '개화산'], ['cmount', '우장산'], ['cmount', '용왕산'], ['cmount', '서달산'], ['cmount', '천왕산'], ['cmount', '매봉산'], ['cpark', '광나루한강공원'], ['cpark', '잠실한강공원'], ['cpark', '뚝섬한강공원'], ['cpark', '잠원한강공원'], ['cpark', '반포한강공원'], ['cpark', '이촌한강공원'], ['cpark', '여의도한강공원'], ['cpark', '양화한강공원'], ['cpark', '망원한강공원'], ['cpark', '난지한강공원'], ['cpark', '강서한강공원'], ['cpark', '청계천'], ['cpark', '중랑천'], ['cpark', '안양천'], ['cpark', '양재천'], ['cpark', '탄천'], ['cpark', '홍제천'], ['cpark', '불광천'], ['cpark', '성북천'], ['cpark', '도림천'], ['cpark', '우이천'], ['cpark', '석촌호수']],PALACES=['경복궁', '창덕궁', '창경궁', '덕수궁', '경희궁', '운현궁', '종묘'];
-/* 이름으로 짐작하는 놀기·갓생 종류. 위에서부터 먼저 맞는 것 */
+/* 이름으로 짐작하는 놀기·공부 종류. 위에서부터 먼저 맞는 것 */
 const ENDS=[[/팝업/,'ppop'],[/둘레길|자락길|숲길|산책[로길]|^(청계|중랑|안양|양재|홍제|불광|성북|도림|우이|탄)천$/,'ntrail'],[/한강(\s*공원)?$/,'nhan'],[/도서관$/,'clib'],[/스터디\s*(카페|룸)|독서실$/,'cstudy'],[/방\s*탈출|이스케이프/,'eroom'],[/보드\s*(게임|카페)/,'eroom'],[/네일(?!아트\s*재료)|속눈썹|래[쉬시]|눈썹|브로우|헤어|미용실|왁싱|뷰티|피부\s*관리|에스테틱|마사지/,'cbeauty'],[/오락실|아케이드|게임센터/,'egame'],[/사진관|네컷|포토(부스|스튜디오)|스튜디오$/,'ephoto'],[/공방|클래스|체험|도예|쿠킹/,'eclass'],[/영화관|시네마|씨네|메가박스|CGV/i,'vmovie'],[/가옥$|경교장|딜쿠샤|유적$|형무소/,'cpalace'],[/박물관|기념관|역사관|전시관$/,'vmuse'],[/미술관|갤러리|뮤지엄|전시회?$|아트센터|퐁피두/,'vart'],[/극장$|공연장?$|아트홀|씨어터|콘서트홀/,'vshow'],[/서점$|책방$|문고$|북스$/,'vbook'],[/편집[샵숍]|셀렉트[샵숍]/,'pedit'],[/소품[샵숍]?|문구점?$|굿즈/,'pgoods'],[/백화점|아울렛|쇼핑몰|스타필드|더현대|타임스퀘어/,'pmall'],[/시장$|플리마켓|벼룩/,'pmarket'],[/(공원|식물원|수목원|호수|의숲|캠핑숲|서울숲|노들섬|창포원|서울로7017)$/,'npark']];
 const natureOf=name=>{const t=name.trim(),e=ENDS.find(([x])=>x.test(t))?.[1];if(e&&e!='npark')return e;const r=HILLS.find(([h,n])=>h=='cmount'&&t.startsWith(n)&&/^\s*(등산로|정상|전망대|코스)?$/.test(t.slice(n.length)));return r?r[0]:e??(PALACES.includes(t)?'cpalace':null)};
 </script><script>/* metro_gen.py가 만든 노선도. s 역[이름,x,y,보이는 이름,정렬,dx,dy], p 노선, d 경기도로 나가는 꼬리, f 경기도 역, r 한강 */
@@ -461,7 +461,7 @@ const CAFE=5,BAR=6,SWEET=7,SHOP=8,CULT=9,NAT=10,SUBS_CAFE='M5 8h11v6a5 5 0 0 1-5
 const CATS=[
  ['식당','#b9492f','M7 3v18M4 3v5a3 3 0 0 0 6 0V3M17 21V3c-3 2-3 7-3 10h3'],
  ['체험','#b0541c','M12 3v5M12 16v5M3 12h5M16 12h5M6 6l3 3M15 15l3 3M18 6l-3 3M9 15l-3 3'],
- ['갓생','#2f6684','M12 6c-2-2-5-2-8-2v14c3 0 6 0 8 2 2-2 5-2 8-2V4c-3 0-6 0-8 2zM12 6v14'],
+ ['공부','#2f6684','M12 6c-2-2-5-2-8-2v14c3 0 6 0 8 2 2-2 5-2 8-2V4c-3 0-6 0-8 2zM12 6v14'],
  ['자연','#0f766e','M2 19l7-12 4 7 2-3 7 8z'],
  ['역사 및 문화시설','#7a4a78','M3 9l9-5 9 5zM5 9v9M10 9v9M14 9v9M19 9v9M3 20h18'],
  ['카페','#96456b',SUBS_CAFE],
@@ -471,11 +471,11 @@ const CATS=[
  ['문화','#4b55a5','M3 9l9-5 9 5zM5 9v9M10 9v9M14 9v9M19 9v9M3 20h18'],
  ['자연','#0f766e','M12 21v-6M12 3l6 9h-3l3 4H6l3-4H6z']];
 /* 모드: 지도 위에서 고르는 큰 갈래. 비워 두면 모두 보임 */
-const WAYS={eat:['먹기',CATS[0][2],[0,CAFE,SWEET,BAR],CATS[0][1]],play:['놀기','M4 7h16v3a2 2 0 0 0 0 4v3H4v-3a2 2 0 0 0 0-4zM14 7v10',[SHOP,1,CULT,NAT],'#0f766e'],god:['갓생','M13 2L5 14h6l-1 8 8-12h-6z',[2],CATS[2][1]]},wayOf=c=>Object.keys(WAYS).find(k=>WAYS[k][2].includes(c));
+const WAYS={eat:['먹기',CATS[0][2],[0,CAFE,SWEET,BAR],CATS[0][1]],play:['놀기','M4 7h16v3a2 2 0 0 0 0 4v3H4v-3a2 2 0 0 0 0-4zM14 7v10',[SHOP,1,CULT,NAT],'#0f766e'],god:['공부','M13 2L5 14h6l-1 8 8-12h-6z',[2],CATS[2][1]]},wayOf=c=>Object.keys(WAYS).find(k=>WAYS[k][2].includes(c));
 let way=(()=>{try{const w=localStorage.way;return w===''||WAYS[w]?w:'eat'}catch(e){return'eat'}})();
-/* 모드에 분류가 하나뿐이면(갓생) 그 번호. 이때는 종류를 바로 보여 줌 */
+/* 모드에 분류가 하나뿐이면(공부) 그 번호. 이때는 종류를 바로 보여 줌 */
 const isPlay=c=>WAYS.play[2].includes(c),solo1=()=>way&&WAYS[way][2].length==1?WAYS[way][2][0]:null;
-/* 화면에는 식당·카페·술집·놀기·갓생 다섯. 자연(3)·역사 및 문화시설(4)은 이제 쓰지 않고 여가(1)의 종류로 읽음. 저장 번호는 예전 그대로라 옛 자료·백업도 맞음 */
+/* 화면에는 식당·카페·술집·놀기·공부 다섯. 자연(3)·역사 및 문화시설(4)은 이제 쓰지 않고 여가(1)의 종류로 읽음. 저장 번호는 예전 그대로라 옛 자료·백업도 맞음 */
 const TOP=[0,CAFE,SWEET,BAR,SHOP,1,CULT,NAT,2],UP={},KIDS={},ORDER=[0,CAFE,SWEET,BAR,SHOP,1,CULT,NAT,2],topOf=c=>UP[c]??c,family=c=>[c,...(KIDS[c]||[])],under=(c,f)=>c==f||UP[c]==f,inTop=(p,f)=>p.cat==f,firstSub=c=>({[CAFE]:1,[BAR]:2,[SWEET]:3,1:'cexp',[SHOP]:'cshop',[CULT]:'cperf',[NAT]:'cgreen'})[c]??(c?-1:0),BASE={1:CAFE,2:BAR,3:SWEET,cexp:1,cshop:SHOP,cperf:CULT,cgreen:NAT};
 /* 진한 색(글자·고른 버튼)에 맞는 파스텔 바탕 */
 const PASTEL={'#b9492f':'#fbdccf','#8f6200':'#fbeab0','#2f6684':'#cfe5f3','#0f766e':'#c9ebdf','#7a4a78':'#e9d9f0','#96456b':'#f8d8e4','#7b5238':'#f1e0d1','#8a449c':'#ecdaf1','#b0541c':'#fbe0cc','#4b55a5':'#dcdff3'},hue=c=>`--c:${c};--p:${PASTEL[c]}`;
@@ -650,7 +650,9 @@ const OUT='M9 5H5v14h14v-4M13 4h7v7M20 4l-9 9';
 const toLink=t=>{t=t.trim();const m=t.match(/https?:\/\/\S+/);return m?m[0]:/^[\w-]+(\.[\w-]+)+(\/\S*)?$/.test(t)?'https://'+t:''};
 const site=u=>/instagram\.com/.test(u)?'인스타로':/naver\.(com|me)/.test(u)?'네이버로':/kakao/.test(u)?'카카오맵으로':/youtu/.test(u)?'유튜브로':'링크';
 const SHARE='M12 15V3M8 7l4-4 4 4M6 11H5v10h14V11h-1';
-function chips(){const one=solo1();$('#ways').innerHTML=Object.entries(WAYS).map(([k,[n,d,,c]])=>`<button data-a="way" data-v="${k}" class="${way==k?'on':''}" aria-pressed="${way==k}" style="${hue(c)}">${svg(d)}${n}</button>`).join('');
+/* 모드 이모지. 그림은 폰마다 다르게 보임 */
+const WAYEM={eat:'😋',play:'🥳',god:'🤓'};
+function chips(){const one=solo1();$('#ways').innerHTML=Object.entries(WAYS).map(([k,[n]])=>`<button data-a="way" data-v="${k}" class="${way==k?'on':''}" aria-pressed="${way==k}" aria-label="${n}"><i aria-hidden="true">${WAYEM[k]}</i>${n}</button>`).join('');
  $('#cats').innerHTML=opt(filter<0,'all','','전체')+(one!=null?subRows('cat','sub',one,filter==one?subFilter:null,[])[0]:(way?WAYS[way][2]:TOP).map(i=>catBtn('cat',i,i==filter)).join('')+(filter<0?'':(r=>r&&'<i></i>'+r)(filter==CAFE?subRows('cat','sub',filter,null,[...dets]).join(''):subRows('cat','sub',filter,subFilter,[])[0])));showOn($('#cats'))}
 function setWay(w){way=w;try{localStorage.way=w}catch(e){}}
 /* 고른 분류가 줄 밖에 있으면 보이게 옮김 */
@@ -703,7 +705,7 @@ function render(){const q=words(),l=matches(q);
   const tab=tabs(q);L.innerHTML=`<button class="grab" data-a="lbig" aria-label="목록 크게, 작게"></button><div class="top"><h2>${q?'검색 결과':stn?stLabel(stn):sel>=0?MAP.gu[sel].n:dets.size?esc((subFilter!==-1?subOf({cat:filter,sub:subFilter}).name+' · ':'')+detName()):subFilter!==-1?esc(subOf({cat:filter,sub:subFilter}).name):filter<0?(way?WAYS[way][0]:'전체'):CATS[filter][0]} <em>${l.length}</em></h2><button class="chip t fb${F?' on':''}" data-a="fopen" aria-expanded="${flt.open}">${svg('M4 6h16M7 12h10M10 18h4')}필터${F?' '+F:''}</button>${l.length?`<button class="x sh" data-a="shareList" aria-label="이 목록 공유">${svg(SHARE)}</button>`:''}<button class="x" data-a="fit" aria-label="닫기">×</button></div>`
   +(flt.open?fltPanel(q):'')+(near.length?`<div class="wrap">${near.map(([t,g])=>isNaN(g)?`<button class="stn" data-a="stn" data-v="${g}">${stLabel(g)}</button>`:`<button class="chip t" data-a="gu" data-v="${g}">${t}${t==MAP.gu[g].n?'':` · ${MAP.gu[g].n}`}</button>`).join('')}</div>`:'')
   +tab+(l.length?groups(l.sort((a,b)=>past(a)-past(b)||a.name.localeCompare(b.name,'ko')))
-  :near.length?'':`<p class="none">${F?'필터에 맞는 곳이 없어요':places.some(p=>here(p)&&inCat(p)&&hidden(p))?'기본 장소는 놀기의 문화와 자연, 갓생의 도서관을 고르면 보여요':q?'찾은 곳이 없어요':'아직 추천한 곳이 없어요'}</p>`);
+  :near.length?'':`<p class="none">${F?'필터에 맞는 곳이 없어요':places.some(p=>here(p)&&inCat(p)&&hidden(p))?'기본 장소는 놀기의 문화와 자연, 공부의 도서관을 고르면 보여요':q?'찾은 곳이 없어요':'아직 추천한 곳이 없어요'}</p>`);
  L.querySelectorAll('.tabs').forEach(showOn);const f=L.querySelector('.flt');if(f)f.querySelectorAll('.tabs').forEach((t,i)=>{if(fltX[i])t.scrollLeft=fltX[i]})}
  if(metro)metroCounts();if(nv)nvDraw();paint()}
 function setQuery(s){query=s;if($('#q').value!=s)$('#q').value=s}
@@ -1263,7 +1265,7 @@ Object.assign(act,{page(v){if(page!=v||v==3)setPage(+v);else if(!page)reset();el
 const go=(()=>{let o={};try{o=JSON.parse(localStorage.plan||'{}')}catch(e){}return{gu:new Set((o.gu||[]).filter(i=>MAP.gu[i])),st:new Set((o.st||[]).filter(n=>typeof n=='string')),max:CAPS.some(c=>c[0]==o.max)?o.max:99,n:[1,2,3,4,5].includes(o.n)?o.n:3,base:o.base!==false,kind:new Set((o.kind||[]).filter(isPlay)),nail:o.nail===true,plans:Object.fromEntries([1,2,3,4,5].map(n=>[n,typeof o.plans?.[n]=='string'&&o.plans[n].length==n&&/^[mcbpg]+$/.test(o.plans[n])?o.plans[n]:['','p','mp','mpc','mpcb','mpcpb'][n]])),slot:-1,set:'',got:null,seen:new Set}})();
 const keepGo=()=>{try{localStorage.plan=JSON.stringify({gu:[...go.gu],st:[...go.st],max:go.max,n:go.n,base:go.base,kind:[...go.kind],nail:go.nail,plans:go.plans})}catch(e){}};
 /* 자리마다 고르는 종류. 구성은 'mpm'처럼 글자를 이어 적고, 몇 곳인지에 따라 따로 기억함 */
-const SLOT={m:['식사',p=>p.cat==0,CATS[0]],c:['카페',p=>p.cat==CAFE||p.cat==SWEET,CATS[CAFE]],b:['술집',p=>p.cat==BAR,CATS[BAR]],p:['놀기',p=>isPlay(p.cat),['',WAYS.play[3],WAYS.play[1]]],g:['갓생',p=>p.cat==2,CATS[2]]},plan=()=>go.plans[go.n];
+const SLOT={m:['식사',p=>p.cat==0,CATS[0]],c:['카페',p=>p.cat==CAFE||p.cat==SWEET,CATS[CAFE]],b:['술집',p=>p.cat==BAR,CATS[BAR]],p:['놀기',p=>isPlay(p.cat),['',WAYS.play[3],WAYS.play[1]]],g:['공부',p=>p.cat==2,CATS[2]]},plan=()=>go.plans[go.n];
 /* 1인 비용(만원). 산·공원과 도서관은 안 적혀 있어도 무료로 봄 */
 const MANWON=[0,1,2,3,5],spend=p=>costOf(p)!=null?[MANWON[costOf(p)],MANWON[costTop(p)]]:p.cat==NAT||p.sub=='clib'?[0,0]:null,most=p=>spend(p)?.[1]??0;
 const inGo=p=>!go.gu.size&&!go.st.size||go.gu.has(p.gu)||[...go.st].some(n=>nearSt(p,n)),/* 구성에 있는 종류만. 뷰티(네일·속눈썹·미용실)는 예약하고 가는 곳이라 켰을 때만 넣고, 그때는 놀거리 종류와 상관없이 넣음 */goAll=p=>[...plan()].some(k=>SLOT[k][1](p))&&(p.sub=='cbeauty'?go.nail:!isPlay(p.cat)||!go.kind.size||go.kind.has(p.cat))&&(p.recs.length||go.base&&!isMeal(p));
